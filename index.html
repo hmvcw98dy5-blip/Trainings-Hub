@@ -334,7 +334,13 @@ main{max-width:1900px;padding:10px clamp(14px,1.8vw,30px) 35px}
 .perf-chart{width:100%;min-width:0;background:#f8fbfa;border:1px solid #dce9e7;border-radius:12px;box-sizing:border-box;overflow:hidden}.perf-chart svg{width:100%;height:auto;display:block;touch-action:pan-y}.perf-chart .perf-empty{padding:14px;color:#64787b;font-size:13px}.perf-detail{background:#f2f7f6;border-radius:10px;padding:10px;font-size:13px;color:#31515e;line-height:1.55;overflow-wrap:anywhere}.perf-section{margin-top:20px;padding-top:15px;border-top:1px solid #dce9e7}.perf-section h3{margin:0 0 6px;font-size:17px}.perf-event-row{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid #e4ebeb}.perf-event-row i{width:10px;height:10px;border-radius:3px;flex:none;margin-top:5px}.perf-event-row small{display:block;color:#64787b;overflow-wrap:anywhere}.perf-event-row strong{font-size:14px;overflow-wrap:anywhere}
 #perfDaySlider{box-sizing:border-box;padding:0;min-height:36px;accent-color:#137c78;border:0}#perfDayLabel{font-weight:400}.perf-explain{background:#eef5f4;border-radius:9px;padding:12px;color:#46636b;font-size:13px}.perf-explain summary{cursor:pointer;font-weight:600}.perf-explain p{margin:10px 0}
 @media(max-width:380px){.perf-range{gap:4px}.perf-range button{font-size:11px}.perf-summary small{font-size:10px}.perf-marker-legend,.perf-data-legend{gap:4px 8px}}
-</style></head><body><header class="hub-status"><small>Training Hub · Version 0.10.57</small><span id="storage">Lokal gespeichert</span></header><main><div class="hub-topline">
+
+#powerHistoryDialog{max-width:850px;width:calc(100% - 24px);box-sizing:border-box;max-height:calc(100dvh - 30px);overflow-y:auto;padding:clamp(14px,3vw,24px)}
+.mmp-entry{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:#e6f2f0;color:#173446;border:1px solid #c9dedb;border-radius:12px;margin:12px 0;padding:12px;gap:8px}.mmp-entry strong,.mmp-entry small{display:block}.mmp-entry small{font-weight:normal;color:#526e73;margin-top:4px}.mmp-entry>span:last-child{font-size:23px}
+.mmp-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.mmp-filters label{min-width:0;font-size:12px}.mmp-filters select{font-size:14px;min-height:44px;width:100%}.mmp-summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0}.mmp-summary>div{background:#eef5f4;border-radius:10px;padding:9px 6px;min-width:0}.mmp-summary strong{display:block;font-size:clamp(16px,3.6vw,25px);font-variant-numeric:tabular-nums;color:#137c78;white-space:nowrap}.mmp-summary small{display:block;color:#526e73;font-size:10px;overflow-wrap:anywhere}
+.mmp-table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}.mmp-table th,.mmp-table td{padding:8px 4px;text-align:left;vertical-align:top;border-bottom:1px solid #dce8e7;overflow-wrap:anywhere}.mmp-table th:first-child{width:14%}.mmp-table th:nth-child(2){width:44%}.mmp-table th:nth-child(3){width:23%}.mmp-table th:nth-child(4){width:19%}.mmp-table small{display:block;color:#526e73;font-size:11px}.mmp-ride-link{display:block;text-align:left;color:#137c78;background:none;border:none;padding:4px 0;min-height:28px;font-weight:normal;font-size:11px;line-height:1.4;text-decoration:underline;white-space:normal;overflow-wrap:anywhere;width:100%}.mmp-month{display:grid;grid-template-columns:65px 75px minmax(0,1fr);gap:7px;padding:8px 0;border-bottom:1px solid #dce8e7;align-items:center;font-size:13px}.mmp-month small{color:#526e73;overflow-wrap:anywhere}.mmp-header-actions{display:flex;align-items:center;gap:6px}.mmp-header-actions button{min-height:44px}
+@media(max-width:480px){.mmp-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.mmp-filters label:last-child{grid-column:1/-1}.mmp-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.mmp-table{font-size:12px}.mmp-table th,.mmp-table td{padding:7px 3px}}
+</style></head><body><header class="hub-status"><small>Training Hub · Version 0.10.58</small><span id="storage">Lokal gespeichert</span></header><main><div class="hub-topline">
   <div class="hub-brand"><span class="hub-bike">🚴</span><strong>Training Hub</strong></div>
   <div class="week-navigation"><button id="prev" aria-label="Vorherige Woche">‹</button><strong id="range"></strong><button id="next" aria-label="Nächste Woche">›</button><button id="current">Heute</button></div>
   <div class="hub-top-actions">
@@ -369,7 +375,7 @@ main{max-width:1900px;padding:10px clamp(14px,1.8vw,30px) 35px}
  <article class="dash-kpi kpi-sleep"><div class="kpi-ring" id="kpiSleepRing"></div><div class="kpi-body"><span>Schlaf (Ø)</span><strong id="kpiSleepValue">–</strong><small id="kpiSleepHint">Keine Einträge in dieser Woche</small></div></article>
  <button type="button" class="dash-kpi kpi-form performance-kpi" id="perfOpen" aria-label="Performance und Recovery Details öffnen"><div class="performance-kpi-head"><span>Performance</span><span id="kpiFormHint">–</span><span aria-hidden="true">›</span></div><div class="performance-kpi-values"><span><small>Fitness</small><strong id="perfCtl">–</strong></span><span><small>Ermüdung</small><strong id="perfAtl">–</strong></span><span><small>Form</small><strong id="perfForm">–</strong></span></div></button></section><dialog id="performanceDialog" aria-labelledby="perfHeading">
  <div class="journal-head"><div><div class="hint">TRAINING HUB · TRAININGSENTWICKLUNG</div><h2 id="perfHeading" style="margin:4px 0">Performance · Radtraining</h2></div><button id="perfClose" type="button" aria-label="Schließen">✕</button></div>
- <div class="perf-range" role="group" aria-label="Zeitraum"><button type="button" data-perf-range="30">30 Tage</button><button type="button" data-perf-range="90" aria-pressed="true">90 Tage</button><button type="button" data-perf-range="180">180 Tage</button><button type="button" data-perf-range="year">Dieses Jahr</button></div>
+ <button type="button" id="mmpOpen" class="mmp-entry"><span><strong>⚡ Leistungshistorie &amp; Bestwerte</strong><small>Power Curve · persönliche Rekorde · Zeitvergleich</small></span><span aria-hidden="true">›</span></button><div class="perf-range" role="group" aria-label="Zeitraum"><button type="button" data-perf-range="30">30 Tage</button><button type="button" data-perf-range="90" aria-pressed="true">90 Tage</button><button type="button" data-perf-range="180">180 Tage</button><button type="button" data-perf-range="year">Dieses Jahr</button></div>
  <p id="perfRangeLabel" class="hint"></p>
  <div class="perf-summary"><div><small>Fitness · CTL</small><strong id="perfHistCtl">–</strong></div><div><small>Ermüdung · ATL</small><strong id="perfHistAtl">–</strong></div><div><small>Form · TSB</small><strong id="perfHistForm">–</strong></div></div>
  <div class="perf-line-legend"><span><i style="background:#137c78"></i>Fitness</span><span><i style="background:#d27e35"></i>Ermüdung</span><span><i style="background:#5579bb"></i>Form morgens</span></div>
@@ -383,7 +389,22 @@ main{max-width:1900px;padding:10px clamp(14px,1.8vw,30px) 35px}
  <div class="perf-section"><h3>Markierte Zeiträume &amp; Saisontermine</h3><div id="perfMarkers"></div></div>
  <p id="perfQuality" class="hint"></p><p id="perfRangeQuality" class="hint"></p>
  <details class="perf-explain"><summary>Was bedeuten die Werte?</summary><p>Fitness (CTL) und Ermüdung (ATL) sind geglättete Rad-TSS mit Zeitkonstanten von 42 bzw. 7 Tagen. Form (TSB) ist Fitness minus Ermüdung am Morgen, also vor der Tagesbelastung. CTL und ATL zeigen den Stand nach dem jeweiligen Tag.</p><p>Die Berechnung beginnt mit null bei der ersten erfassten abgeschlossenen Radfahrt. Für Tage ohne erfasste TSS nimmt das Modell null Belastung an; das bedeutet nicht, dass du tatsächlich geruht hast. Pendelfahrten zählen mit, wenn TSS gespeichert sind. Krafttraining, Schlaf und subjektive Erholung werden nicht in Rad-TSS umgerechnet. Die Kennzahlen sind Modellwerte und keine Trainingsfreigabe.</p></details>
-</dialog><div id="seasonCountdown" class="season-countdown" hidden></div><p class="hero-note">Deine Woche auf einen Blick · Wähle Kompakt oder Ausführlich und tippe auf ein Training für den vollständigen Ablauf.</p><div class="week" id="week"></div><section class="lower"><div class="panel"><h2>Wochenüberblick</h2><div id="summary"></div><div class="stat-grid" id="stats"></div><div id="weekLoadInfo" class="week-load-info"></div><p class="hint">Alle Trainings und Änderungen werden auf diesem Gerät gespeichert. Kein Benutzerkonto und kein Server erforderlich.</p></div></section><section class="dash-bottom" aria-label="Weitere Wochenstatistik"><div class="year-km-heading"><h2>Wochenstatistik</h2><button type="button" id="yearKmOpen" class="year-km-chip" aria-haspopup="dialog"><span id="yearKmLabel">Jahreskilometer</span><strong id="yearKmTotal">– km</strong><span aria-hidden="true">↗</span></button></div><div class="dash-bottom-items" id="dashBottomItems"><span>Weitere Werte erscheinen, sobald sie in abgeschlossenen Aktivitäten vorliegen.</span></div></section>
+</dialog>
+<dialog id="powerHistoryDialog" aria-labelledby="mmpHeading">
+ <div class="journal-head"><div><div class="hint">TRAINING HUB · RADLEISTUNG</div><h2 id="mmpHeading" style="margin:4px 0">Leistungshistorie</h2></div><div class="mmp-header-actions"><button id="mmpBack" type="button">‹ Zurück</button><button id="mmpClose" type="button" aria-label="Schließen">✕</button></div></div>
+ <div class="mmp-filters"><label>Zeitraum<select id="mmpRange"><option value="30">30 Tage</option><option value="90" selected>90 Tage</option><option value="180">180 Tage</option><option value="year">Dieses Jahr</option><option value="all">Gesamthistorie</option></select></label><label>Fahrrad<select id="mmpBike"><option value="all">Alle Fahrräder</option><option value="indoor">Indoor / Rolle</option><option value="road">Rennrad</option><option value="gravel">Gravelbike</option><option value="cargo">Lastenrad</option><option value="unassigned">Nicht zugeordnet</option></select></label><label>Vergleich<select id="mmpCompare"><option value="previous">Vorzeitraum</option><option value="all">Gesamthistorie</option><option value="none">Ohne Vergleich</option></select></label></div>
+ <p id="mmpRangeInfo" class="hint"></p>
+ <div id="mmpSummary" class="mmp-summary"></div>
+ <div class="perf-section"><h3>Power Curve · Watt</h3><p class="hint">Höchste tatsächlich erfasste Durchschnittsleistung über zusammenhängende Messfenster von 5 Sekunden bis 2 Stunden. Logarithmische Dauerachse.</p>
+ <div class="perf-line-legend"><span><i style="background:#137c78"></i>Ausgewählter Zeitraum</span><span id="mmpCompareLegend"><i style="background:#d27e35"></i>Vergleich</span></div>
+ <div id="mmpCurveChart" class="perf-chart"></div><p id="mmpReferenceLabel" class="hint"></p><p id="mmpCoverage" class="perf-detail" aria-live="polite"></p></div>
+ <div class="perf-section"><h3>Persönliche Bestwerte</h3><p class="hint">Tippe auf die zugehörige Fahrt, um ihre Trainingsdetails zu öffnen. Differenz = ausgewählter Zeitraum minus Vergleich.</p>
+ <table class="mmp-table"><thead><tr><th>Dauer</th><th>Bestwert</th><th>Vergleich</th><th>Δ Watt</th></tr></thead><tbody id="mmpRecords"></tbody></table></div>
+ <div class="perf-section"><h3>Entwicklung im Zeitverlauf</h3><label>Belastungsdauer<select id="mmpHistoryDuration"><option value="5">5 s</option><option value="15">15 s</option><option value="30">30 s</option><option value="60">1 min</option><option value="120">2 min</option><option value="300">5 min</option><option value="600">10 min</option><option value="1200" selected>20 min</option><option value="1800">30 min</option><option value="3600">1 h</option><option value="5400">1,5 h</option><option value="7200">2 h</option></select></label>
+ <p class="hint">Maximaler erfasster Wert je Monat im ausgewählten Zeitraum; Strich = keine auswertbare Messung. Randmonate können unvollständig sein.</p><div id="mmpMonthlyChart" class="perf-chart"></div><details class="perf-explain" style="margin-top:10px"><summary>Monatswerte und Fahrten anzeigen</summary><div id="mmpMonthlyList"></div></details></div>
+ <details class="perf-explain" style="margin-top:16px"><summary>Berechnung &amp; Datenqualität</summary><p>Bestwerte sind keine FTP-Schätzung. Ein Messfenster zählt nur, wenn jede Sekunde einen gültigen Original-Wattwert enthält. Erfasste 0 W zählen, fehlende Werte nicht. Es werden keine Werte aus den komprimierten Diagrammpunkten interpoliert.</p><p>FIT verwendet die aktive Trainingszeit bei zuverlässig erkannten Pausen; TCX verwendet zusammenhängende aufgezeichnete Zeit. Bei fehlenden oder nicht zuverlässig auswertbaren Originaldaten bleiben Werte leer. Ältere FIT-Dateien kannst du erneut der bestehenden Einheit zuordnen, um Bestwerte zu ergänzen. Keine zusätzlich angelegte Einheit nötig.</p><p>Ein höherer Wert ist nicht automatisch ein Fitnesszuwachs: Trainingsziel, Messgerät, Fahrrad und Wetter können den Vergleich beeinflussen. Fehlende Maximalversuche bedeuten nicht, dass du diese Leistung nicht erreichen kannst.</p></details>
+</dialog>
+<div id="seasonCountdown" class="season-countdown" hidden></div><p class="hero-note">Deine Woche auf einen Blick · Wähle Kompakt oder Ausführlich und tippe auf ein Training für den vollständigen Ablauf.</p><div class="week" id="week"></div><section class="lower"><div class="panel"><h2>Wochenüberblick</h2><div id="summary"></div><div class="stat-grid" id="stats"></div><div id="weekLoadInfo" class="week-load-info"></div><p class="hint">Alle Trainings und Änderungen werden auf diesem Gerät gespeichert. Kein Benutzerkonto und kein Server erforderlich.</p></div></section><section class="dash-bottom" aria-label="Weitere Wochenstatistik"><div class="year-km-heading"><h2>Wochenstatistik</h2><button type="button" id="yearKmOpen" class="year-km-chip" aria-haspopup="dialog"><span id="yearKmLabel">Jahreskilometer</span><strong id="yearKmTotal">– km</strong><span aria-hidden="true">↗</span></button></div><div class="dash-bottom-items" id="dashBottomItems"><span>Weitere Werte erscheinen, sobald sie in abgeschlossenen Aktivitäten vorliegen.</span></div></section>
 </main>
 <dialog id="yearKmDialog" aria-labelledby="yearKmHeading">
  <div class="journal-head"><div><div class="hint">TRAINING HUB · RADSTATISTIK</div><h2 id="yearKmHeading" style="margin:4px 0">Jahreskilometer</h2></div><button type="button" id="yearKmClose" aria-label="Schließen">✕</button></div>
@@ -666,7 +687,7 @@ function fitInDetail(s){
  return `<div class="detail-section"><h3>Absolvierte Einheit · FIT-Auswertung</h3><p class="hint">${escapeHtml(f.fileName||'Gespeicherte FIT-Auswertung')} · ${escapeHtml(f.date||s.date)} · FTP beim Import: ${ftp} W</p>
  <div class="fit-grid">${fitMetric('Fahrzeit',actualMinutes+' Min.')}${fitMetric('Ø Leistung',f.powerMean==null?'–':f.powerMean+' W')}${fitMetric('Ø Puls',f.hrMean==null?'–':f.hrMean+' bpm')}${fitMetric('Ø Kadenz',f.cadenceMean==null?'–':f.cadenceMean+' rpm')}${fitMetric('Max. Leistung',f.powerMax==null?'–':f.powerMax+' W')}${fitMetric('Max. Puls',f.hrMax==null?'–':f.hrMax+' bpm')}${fitMetric('Strecke',f.distance==null?'–':f.distance+' km')}${fitMetric('Dauerabweichung',(delta>0?'+':'')+delta+' Min.')}</div>
  <div class="detail-fit-charts">${fitPlot(pts,'p','Leistungsverlauf (W)','#157a70')}${fitPlot(pts,'h','Herzfrequenzverlauf (bpm)','#cb6657')}</div>
- <h3>Soll-Ist-Vergleich</h3><p>Geplant: ${plannedMinutes} Min.${plannedMean==null?'':' · ca. '+plannedMean+' W'}<br>Tatsächlich: ${actualMinutes} Min. · ${f.powerMean??'–'} W</p>${compareFitIntervals(f,s,ftp)}
+ ${mmpDetail(f)}<h3>Soll-Ist-Vergleich</h3><p>Geplant: ${plannedMinutes} Min.${plannedMean==null?'':' · ca. '+plannedMean+' W'}<br>Tatsächlich: ${actualMinutes} Min. · ${f.powerMean??'–'} W</p>${compareFitIntervals(f,s,ftp)}
  <h3>Regeneration & Hinweise</h3>${recoveryAdvice(f,s)}</div>`;
 }
 
@@ -1270,7 +1291,7 @@ function parseFit(buffer){
  const points=bins.map(b=>({t:Math.round(b.t),p:b.np?Math.round(b.p/b.np):null,h:b.nh?Math.round(b.h/b.nh):null,c:b.nc?Math.round(b.c/b.nc):null}));
  const fitSport=session[5]??activitySport;const sport=fitSportToType(fitSport,session[6]);
  const unix=((session[2]??start)+631065600)*1000;
- return {sport,sportRaw:fitSport,subSportRaw:session[6]??null,date:new Date(unix).toISOString().slice(0,10),start:new Date(unix).toISOString(),duration:Math.round(duration),elapsed:Math.round(elapsed),distance:distance==null?null:Math.round(distance/10)/100,powerMean,powerMax,hrMean,hrMax,cadenceMean:mean('cadence'),points,activeRecords:rawActive,intervalTimeReliable,pauseSeconds:Math.round(pauseSeconds),records:valid.length,hasPower:valid.some(x=>x.power!=null),...fitPowerMetrics(valid,duration,getFtp())};
+ return {sport,sportRaw:fitSport,subSportRaw:session[6]??null,date:new Date(unix).toISOString().slice(0,10),start:new Date(unix).toISOString(),duration:Math.round(duration),elapsed:Math.round(elapsed),distance:distance==null?null:Math.round(distance/10)/100,powerMean,powerMax,hrMean,hrMax,cadenceMean:mean('cadence'),points,activeRecords:rawActive,intervalTimeReliable,pauseSeconds:Math.round(pauseSeconds),records:valid.length,hasPower:valid.some(x=>x.power!=null),powerBests:sport==='bike'&&intervalTimeReliable?calculateMmp(rawActive,duration,'active'):null,...fitPowerMetrics(valid,duration,getFtp())};
 }
 // TCX (Garmin Training Center XML): offline reader; preserves the FIT analysis schema.
 function parseTcx(xml){
@@ -1320,7 +1341,7 @@ function parseTcx(xml){
   powerMean:avgLap('AvgWatts')??mean('power'),powerMax:maxLap('MaxWatts')??peak('power'),
   hrMean:Math.round(laps.reduce((a,l)=>a+(nested(l,'AverageHeartRateBpm','Value')||0),0)/Math.max(1,laps.filter(l=>nested(l,'AverageHeartRateBpm','Value')!=null).length))||mean('hr'),
   hrMax:Math.max(0,...laps.map(l=>nested(l,'MaximumHeartRateBpm','Value')||0))||peak('hr'),
-  cadenceMean:avgLap('Cadence')??mean('cadence'),points,records:records.length,hasPower:records.some(r=>r.power!=null),...fitPowerMetrics(records,duration,getFtp())};
+  cadenceMean:avgLap('Cadence')??mean('cadence'),points,records:records.length,hasPower:records.some(r=>r.power!=null),powerBests:tcxSportToType(acts[0].getAttribute('Sport'))==='bike'?calculateMmp(records.map(r=>({t:r.t-start,p:r.power})),end-start,'elapsed',duration):null,...fitPowerMetrics(records,duration,getFtp())};
 }
 function fitMetric(label,value){return `<div class="fit-metric"><strong>${value??'–'}</strong><small>${escapeHtml(label)}</small></div>`}
 function fitPlot(points,key,title,color){const valid=points.filter(p=>Number.isFinite(p[key]));if(!valid.length)return `<p class="journal-note">${escapeHtml(title)}: keine Daten in der FIT-Datei.</p>`;
@@ -1458,7 +1479,7 @@ $('fitSave').onclick=()=>{if(!pendingFit)return;const f=pendingFit;let id=$('fit
 function exportNumber(v){return typeof v==='number'&&Number.isFinite(v)?v:null}
 function exportFit(f){if(!f||typeof f!=='object')return null;return {
  fileName:f.fileName||null,sourceFormat:f.format||'FIT',date:f.date||null,start:f.start||null,durationSeconds:exportNumber(f.duration),elapsedSeconds:exportNumber(f.elapsed),distanceKm:exportNumber(f.distance),
- averagePowerWatts:exportNumber(f.powerMean),maximumPowerWatts:exportNumber(f.powerMax),averageHeartRateBpm:exportNumber(f.hrMean),maximumHeartRateBpm:exportNumber(f.hrMax),averageCadenceRpm:exportNumber(f.cadenceMean),ftpAtImportWatts:exportNumber(f.ftpAtImport),normalizedPowerWatts:exportNumber(f.np),intensityFactor:exportNumber(f.ifactor),trainingStressScore:exportNumber(f.tss),powerCoveragePercent:exportNumber(f.powerCoverage),originalRecordCount:exportNumber(f.records),
+ averagePowerWatts:exportNumber(f.powerMean),maximumPowerWatts:exportNumber(f.powerMax),averageHeartRateBpm:exportNumber(f.hrMean),maximumHeartRateBpm:exportNumber(f.hrMax),averageCadenceRpm:exportNumber(f.cadenceMean),ftpAtImportWatts:exportNumber(f.ftpAtImport),normalizedPowerWatts:exportNumber(f.np),intensityFactor:exportNumber(f.ifactor),trainingStressScore:exportNumber(f.tss),powerCoveragePercent:exportNumber(f.powerCoverage),originalRecordCount:exportNumber(f.records),powerBests:exportMmp(f),
  timeSeries:Array.isArray(f.points)?f.points.slice(0,2000).map(p=>({seconds:exportNumber(p.t),watts:exportNumber(p.p),heartRateBpm:exportNumber(p.h),cadenceRpm:exportNumber(p.c)})):[],
  timeSeriesNote:'Zeitlich zusammengefasste FIT-/TCX-Messwerte; keine sekundengenaue Originalaufzeichnung. Fehlende Werte sind null. Intervallgrenzen nur näherungsweise erkennbar.'
 }}
@@ -1474,7 +1495,7 @@ function chatSessionRecord(s,fitOverride){const f=fitOverride===undefined?fitRes
  fit:exportFit(f),strength:strengthExportV2(s),nutrition:exportNutrition(s.id)
 }}
 function chatPackage(rows,kind){const sessionIds=new Set(rows.map(x=>x.sessionId));const usedProducts=new Set();for(const id of sessionIds){const p=nutritionPlans[id];if(!p)continue;for(const item of (Array.isArray(p.items)?p.items:[])){if(item.productId)usedProducts.add(item.productId);if(item.id)usedProducts.add(item.id)}}
- return {format:'training-hub-chat-export',schemaVersion:2,exportType:kind,createdAt:new Date().toISOString(),source:'Training Hub 0.10.57',
+ return {format:'training-hub-chat-export',schemaVersion:2,exportType:kind,createdAt:new Date().toISOString(),source:'Training Hub 0.10.58',
  privacy:'Manueller Export. Die Datei verbleibt lokal, bis du sie selbst teilst. Enthält persönliche Trainingsnotizen; vor dem Teilen prüfen.',
  interpretationNotes:['Geplante Schritte sind Soll-Werte; FIT-Daten sind Ist-Werte.','FIT-Zeitreihen sind reduziert und können Pausen und Intervallgrenzen nur angenähert darstellen.','Fehlende Messwerte sind null, nicht 0.','Nur vorhandene Ernährungs- und Kraftdaten sind enthalten.','RPE 1–10 ist die subjektive Anstrengung der gesamten Einheit; subjectiveLoadAU = tatsächliche Dauer in Minuten × RPE. Fehlende RPE ist null.'],
  markedPeriods:breakPeriods.filter(b=>rows.some(s=>s.date>=b.start&&s.date<=b.end)).map(b=>({...b})),sessions:rows,nutritionProducts:nutritionProducts.filter(p=>usedProducts.has(p.id)).map(p=>({...p}))}
@@ -1527,6 +1548,7 @@ function buildChatWeek(){
   pkg.performance={modelVersion:2,scope:'cycling-only',quality:'unavailable',rows:[],weekRows:[]};
   pkg.exportWarnings=['Fitness, Ermüdung und Form konnten nicht berechnet werden. Die gespeicherten Trainingsdaten sind weiterhin im Bericht enthalten.'];
  }
+ try{const history=powerHistoryRows(sessions,fitResults,perfEnd);pkg.powerHistory={version:1,method:"complete-1s-windows",week:mmpAggregate(history,start,end),last90Days:mmpAggregate(history,dateStr(addDays(fromStr(perfEnd),-89)),perfEnd)};}catch(err){console.warn("Wochenexport: Leistungshistorie",err);(pkg.exportWarnings??=[]).push("Leistungshistorie konnte nicht berechnet werden.");}
  pkg.weekSummary={totalSessions:weekSessions.length,completed:completed.length,skipped:missed.length,stillPlanned:planned.length,originallyScheduledMinutes:plannedMinutes,completedMinutes:actualMinutes,subjectiveLoadAU:Math.round(load),ratedCompletedSessions:completed.filter(s=>Number(journalEntries[s.id]?.rpe??s.activityRpe)>=1).length};
  pkg.recovery={days:Object.entries(recoveryEntries).filter(([d])=>d>=start&&d<=end).sort((a,b)=>a[0].localeCompare(b[0])).map(([date,v])=>({date,...v})),scale:'Erholung 1=schlecht bis 5=sehr gut; Müdigkeit 1=gering bis 5=hoch; subjektiv, keine Trainingsfreigabe'};
  pkg.weight={unit:'kg',measurements:weightRows().filter(v=>v.date>=start&&v.date<=end),ftpWatts:getFtp(),note:'Nur tatsächliche Messungen der exportierten Woche; fehlende Wochen sind keine Nullwerte. W/kg verwendet die aktuelle FTP, nicht eine historische FTP.'};
@@ -2122,7 +2144,7 @@ for(const id of ['cloudConfigForm','cloudLoginForm','cloudSetPasswordForm'])$(id
 $('cloudLogout').addEventListener('click',e=>{if(syncRunning){e.preventDefault();e.stopImmediatePropagation();cloudMessage('Bitte den laufenden Abgleich abwarten.')}},true);
 
 
-// 0.10.57: Yearly cycling statistics; read-only aggregation and reversible bike assignment.
+// 0.10.58: Yearly cycling statistics; read-only aggregation and reversible bike assignment.
 function paintYearKmChip(){
  const y=new Date().getFullYear(),stats=yearlyBikeStats(sessions,fitResults,y);
  $('yearKmLabel').textContent='Radkilometer '+y;$('yearKmTotal').textContent=bikeKmText(stats.total);
@@ -2168,7 +2190,7 @@ for(const [id,direction] of [['fitH2W','H2W'],['fitW2H','W2H']])$(id).onclick=()
 const renderBeforeYearKm=render;
 render=function(){renderBeforeYearKm();try{paintYearKmChip()}catch(err){console.warn('Jahreskilometer:',err)}};
 paintYearKmChip();
-// 0.10.57: read-only performance history; shared model is also used by weekly exports.
+// 0.10.58: read-only performance history; shared model is also used by weekly exports.
 const PERF_COLORS={ctl:'#137c78',atl:'#d27e35',formMorning:'#5579bb',ill:'#cf6872',recovery:'#78aa86',holiday:'#ddbd76',other:'#9baac2',event:'#76579b'};
 const PERF_DAY_COLORS={recorded:'#169889',incomplete:'#d99c43','no-recorded-ride':'#c9d2d5','before-history':'#eef1f2'};
 function performanceWindow(model,range,end){
@@ -2318,5 +2340,159 @@ $('perfTrendChart').onclick=e=>{if(!perfView)return;const i=perfChartClick(e,$('
 $('perfWeekChart').onclick=e=>{if(!perfView)return;const i=perfChartClick(e,$('perfWeekChart'),perfView.weeks.length);if(i!==null){perfWeekIndex=i;$('perfWeekSelect').value=String(i);paintPerfWeek()}};
 let perfResizeTimeout;
 window.addEventListener('resize',()=>{clearTimeout(perfResizeTimeout);perfResizeTimeout=setTimeout(()=>{if($('performanceDialog').open&&perfView){paintPerfDay();paintPerfWeek()}},150)});
+
+// 0.10.58: Maximum mean power (MMP), calculated from original observations, never chart bins.
+// A window counts only when every whole recorded second has a valid power sample.
+const MMP_DURATIONS=Object.freeze([5,15,30,60,120,300,600,1200,1800,3600,5400,7200]);
+const MMP_MAIN=Object.freeze([5,60,300,1200,3600]);
+const MMP_VERSION=1;
+const mmpCache=new WeakMap();
+function mmpLabel(n){return n<60?n+' s':n<3600?n/60+' min':(n/3600).toLocaleString('de-DE')+' h'}
+function calculateMmp(records,duration,timeBasis='active',maxWindow=duration){
+ const best={},limit=Math.floor(Number(duration));
+ const result={version:MMP_VERSION,method:'complete-1s-windows',timeBasis,best,recordedSeconds:0,longestRunSeconds:0};
+ if(!Array.isArray(records)||!Number.isFinite(limit)||limit<5||limit>604800)return result;
+ // One observation per integer second. Missing values, conflicting duplicates and gaps break a window.
+ const seconds=new Float64Array(limit).fill(NaN),conflicts=new Uint8Array(limit);
+ for(const r of records){
+  if(!r||!Number.isFinite(r.t)||!Number.isFinite(r.p)||r.p<0)continue;
+  const i=Math.round(r.t);if(i<0||i>=limit||Math.abs(r.t-i)>.1)continue;
+  if(Number.isFinite(seconds[i])&&seconds[i]!==r.p)conflicts[i]=1;
+  seconds[i]=r.p;
+ }
+ const prefix=new Float64Array(limit+1);let run=0;
+ for(let i=0;i<limit;i++){
+  const p=seconds[i];
+  if(Number.isFinite(p)&&!conflicts[i]){
+   prefix[i+1]=prefix[i]+p;run++;result.recordedSeconds++;result.longestRunSeconds=Math.max(run,result.longestRunSeconds);
+   for(const d of MMP_DURATIONS){
+    if(d>run||d>maxWindow)break;
+    const watts=(prefix[i+1]-prefix[i+1-d])/d;
+    if(!best[d]||watts>best[d].watts)best[d]={watts,startSeconds:i+1-d};
+   }
+  }else{run=0;prefix[i+1]=prefix[i]}
+ }
+ for(const v of Object.values(best))v.watts=Math.round(v.watts*100)/100;
+ return result;
+}
+function mmpForFit(f){
+ if(!f||typeof f!=='object'||!isCycling(f.sport))return null;
+ if(mmpCache.has(f))return mmpCache.get(f);
+ let result=null;
+ if(f.powerBests?.version===MMP_VERSION&&f.powerBests.method==='complete-1s-windows'&&f.powerBests.best&&['active','elapsed'].includes(f.powerBests.timeBasis)){
+  const p=f.powerBests,best={};
+  for(const d of MMP_DURATIONS){const v=p.best[d];if(v&&Number.isFinite(v.watts)&&v.watts>=0&&Number.isFinite(v.startSeconds)&&v.startSeconds>=0)best[d]={watts:v.watts,startSeconds:v.startSeconds}}
+  result={version:MMP_VERSION,method:p.method,timeBasis:p.timeBasis,best,recordedSeconds:Number.isFinite(p.recordedSeconds)?p.recordedSeconds:null,longestRunSeconds:Number.isFinite(p.longestRunSeconds)?p.longestRunSeconds:null};
+ }else if(Array.isArray(f.activeRecords)&&f.intervalTimeReliable===true){
+  result=calculateMmp(f.activeRecords,f.duration,'active');
+ }
+ mmpCache.set(f,result);return result;
+}
+function powerHistoryRows(all,fits,today=dateStr(new Date())){
+ const rows=[],seen=new Set();
+ for(const s of all){
+  if(!s||s.status!=='done'||!isCycling(s.type)||seen.has(s.id))continue;
+  const f=fits[s.id],date=validSleepDate(f?.date)?f.date:s.date;
+  if(!validSleepDate(date)||date>today)continue;
+  seen.add(s.id);
+  const profile=mmpForFit(f),best=profile?.best||{};
+  const quality=Object.keys(best).length?'available':f?.hasPower===false?'no-power':profile?'insufficient':f?'unavailable':'no-file';
+  rows.push({id:s.id,date,title:s.title||'Radfahrt',bike:effectiveBike(s,f)||'unassigned',profile,best,quality});
+ }
+ return rows.sort((a,b)=>a.date.localeCompare(b.date));
+}
+function mmpAggregate(rows,start,end){
+ const best={},selected=rows.filter(r=>r.date>=start&&r.date<=end);
+ for(const r of selected)for(const d of MMP_DURATIONS){
+  const v=r.best[d];if(v&&(!best[d]||v.watts>best[d].watts))best[d]={...v,date:r.date,title:r.title,id:r.id,bike:r.bike,timeBasis:r.profile.timeBasis};
+ }
+ return {start,end,best,count:selected.length,available:selected.filter(r=>r.quality==='available').length,insufficient:selected.filter(r=>r.quality==='insufficient').length,unavailable:selected.filter(r=>r.quality==='unavailable').length,noData:selected.filter(r=>['no-power','no-file'].includes(r.quality)).length};
+}
+function mmpRange(range,end,rows){
+ const start=range==='all'?(rows[0]?.date||end):range==='year'?end.slice(0,4)+'-01-01':dateStr(addDays(fromStr(end),-Number(range)+1));
+ return {start,end};
+}
+function mmpPrevious(range,win){
+ if(range==='all')return null;
+ if(range==='year'){
+  const year=Number(win.end.slice(0,4))-1,month=Number(win.end.slice(5,7)),day=Number(win.end.slice(8,10));
+  const last=new Date(year,month,0).getDate();
+  return {start:year+'-01-01',end:year+'-'+pad(month)+'-'+pad(Math.min(day,last))};
+ }
+ const end=dateStr(addDays(fromStr(win.start),-1));
+ return {start:dateStr(addDays(fromStr(end),-Number(range)+1)),end};
+}
+function mmpMonthly(rows,start,end,duration){
+ const out=[];let month=start.slice(0,7)+'-01';const byMonth=new Map();
+ for(const r of rows){if(r.date<start||r.date>end||!r.best[duration])continue;const key=r.date.slice(0,7),p=r.best[duration],prev=byMonth.get(key);if(!prev||p.watts>prev.watts)byMonth.set(key,{...p,date:r.date,id:r.id,title:r.title})}
+ // Guard against corrupted dates spanning millennia.
+ for(let i=0;month<=end&&i<1200;i++){const key=month.slice(0,7);out.push({month:key,best:byMonth.get(key)||null});const d=fromStr(month);d.setMonth(d.getMonth()+1);month=dateStr(d)}
+ return out;
+}
+function mmpWatts(v){return Number.isFinite(v)?Math.round(v).toLocaleString('de-DE')+' W':'–'}
+function mmpCurveSvg(a,b,width){
+ const w=Math.max(280,Math.round(width||340)),h=232,L=40,R=15,T=14,B=196,span=w-L-R;
+ const x=d=>L+Math.log(d/5)/Math.log(7200/5)*span;
+ const values=[...Object.values(a.best),...Object.values(b?.best||{})].map(v=>v.watts),{hi,step}=perfChartBounds(values),y=v=>B-v/Math.max(1,hi)*(B-T);
+ const out=[`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Leistungskurve: beste mittlere Wattzahl je Dauer" xmlns="http://www.w3.org/2000/svg">`];
+ for(let v=0,i=0;v<=hi+step/10&&i<15;v+=step,i++){const yy=y(v);out.push(`<line x1="${L}" y1="${yy}" x2="${w-R}" y2="${yy}" stroke="#dce8e7"/><text x="${L-6}" y="${yy+4}" text-anchor="end" font-size="10" fill="#627b81">${perfNum(v)}</text>`)}
+ for(const [obj,color,dash] of [[b,'#d27e35',true],[a,'#137c78',false]]){
+  if(!obj)continue;let path='',previous=false;
+  for(const d of MMP_DURATIONS){const value=obj.best[d];if(!value){previous=false;continue}const xx=x(d),yy=y(value.watts);path+=(previous?'L':'M')+xx.toFixed(2)+' '+yy.toFixed(2)+' ';previous=true;out.push(`<circle cx="${xx}" cy="${yy}" r="3" fill="${color}" stroke="white" stroke-width="1"/>`)}
+  out.push(`<path d="${path}" fill="none" stroke="${color}" stroke-width="2" ${dash?'stroke-dasharray="5 4"':''} stroke-linejoin="round"/>`);
+ }
+ for(const d of [5,60,300,1200,3600,7200]){out.push(`<text x="${x(d)}" y="${h-10}" text-anchor="${d===5?'start':d===7200?'end':'middle'}" font-size="10" fill="#627b81">${mmpLabel(d)}</text>`)}
+ if(!values.length)out.push(`<text x="${L+span/2}" y="105" text-anchor="middle" font-size="12" fill="#64787b">Keine auswertbaren Leistungsfenster</text>`);
+ return out.join('')+'</svg>';
+}
+function mmpMonthlySvg(rows,width){
+ const w=Math.max(280,Math.round(width||340)),h=156,L=40,R=14,T=10,B=125,span=w-L-R,n=rows.length,cell=span/Math.max(1,n);
+ const values=rows.flatMap(r=>r.best?[r.best.watts]:[]),{hi,step}=perfChartBounds(values),y=v=>B-v/Math.max(1,hi)*(B-T);
+ const out=[`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Monatliche Bestleistungen" xmlns="http://www.w3.org/2000/svg">`];
+ for(let v=0,i=0;v<=hi+step/10&&i<15;v+=step,i++)out.push(`<line x1="${L}" y1="${y(v)}" x2="${w-R}" y2="${y(v)}" stroke="#dce8e7"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="#627b81">${perfNum(v)}</text>`);
+ rows.forEach((r,i)=>{const x=L+(i+.5)*cell;if(r.best){const bh=Math.max(2,B-y(r.best.watts));out.push(`<rect x="${x-cell*.35}" y="${B-bh}" width="${Math.max(1,cell*.7)}" height="${bh}" rx="2" fill="#137c78"/>`)}else out.push(`<line x1="${x-cell*.22}" y1="${B-1}" x2="${x+cell*.22}" y2="${B-1}" stroke="#a0b2b6" stroke-width="2"/>`)});
+ for(const i of perfTickIndices(n,w<400?4:7)){const m=rows[i].month;out.push(`<text x="${i===0?L:i===n-1?w-R:L+(i+.5)*cell}" y="${h-8}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}" font-size="10" fill="#627b81">${m.slice(5,7)}/${m.slice(2,4)}</text>`)}
+ if(!values.length)out.push(`<text x="${L+span/2}" y="70" text-anchor="middle" font-size="12" fill="#64787b">Keine Bestwerte für diese Dauer</text>`);
+ return out.join('')+'</svg>';
+}
+let mmpView=null;
+function paintMmpMonthly(){
+ if(!mmpView)return;const d=Number($('mmpHistoryDuration').value),months=mmpMonthly(mmpView.rows,mmpView.current.start,mmpView.current.end,d);
+ $('mmpMonthlyChart').innerHTML=mmpMonthlySvg(months,$('mmpMonthlyChart').clientWidth);
+ $('mmpMonthlyList').innerHTML=months.map(m=>`<div class="mmp-month"><span>${m.month.slice(5)}/${m.month.slice(0,4)}</span><strong>${mmpWatts(m.best?.watts)}</strong><small>${m.best?escapeHtml(m.best.date+' · '+m.best.title):'Keine auswertbare Messung'}</small></div>`).reverse().join('');
+}
+function paintMmp(){
+ const today=dateStr(new Date()),range=$('mmpRange').value,bike=$('mmpBike').value,compare=$('mmpCompare').value;
+ const all=powerHistoryRows(sessions,fitResults,today),rows=all.filter(r=>bike==='all'||r.bike===bike);
+ const win=mmpRange(range,today,rows),current=mmpAggregate(rows,win.start,win.end);
+ const previous=compare==='all'&&range!=='all'?mmpRange('all',today,rows):compare==='previous'?mmpPrevious(range,win):null;
+ const reference=previous?mmpAggregate(rows,previous.start,previous.end):null;
+ mmpView={rows,current,reference};
+ $('mmpRangeInfo').textContent=perfFull(win.start)+' – '+perfFull(win.end);
+ $('mmpCoverage').textContent=current.available+' von '+current.count+' Fahrten mit mindestens einem auswertbaren Leistungsfenster. '+current.unavailable+' ältere oder zeitlich nicht zuverlässig auswertbare Datei(en), '+current.insufficient+' ohne vollständiges 5-s-Fenster, '+current.noData+' ohne Wattdaten/Datei.';
+ $('mmpReferenceLabel').textContent=reference?(compare==='all'?'Gesamthistorie':'Vorzeitraum')+' · '+perfFull(reference.start)+' – '+perfFull(reference.end)+' · '+reference.available+' auswertbare Fahrten':'Kein Vergleichszeitraum';
+ $('mmpSummary').innerHTML=MMP_MAIN.map(d=>{const v=current.best[d];return `<div><small>${mmpLabel(d)}</small><strong>${mmpWatts(v?.watts)}</strong><small>${v?escapeHtml(perfFull(v.date)):'Keine Messung'}</small></div>`}).join('');
+ $('mmpCurveChart').innerHTML=mmpCurveSvg(current,reference,$('mmpCurveChart').clientWidth);
+ $('mmpRecords').innerHTML=MMP_DURATIONS.map(d=>{const a=current.best[d],b=reference?.best[d],diff=a&&b?Math.round(a.watts-b.watts):null;return `<tr><th scope="row">${mmpLabel(d)}</th><td><strong>${mmpWatts(a?.watts)}</strong>${a?`<button type="button" class="mmp-ride-link" data-mmp-id="${escapeHtml(String(a.id))}">${escapeHtml(perfFull(a.date)+' · '+a.title)}</button>`:''}</td><td>${mmpWatts(b?.watts)}${b?`<small>${escapeHtml(perfFull(b.date))}</small>`:''}</td><td>${diff===null?'–':(diff>0?'+':'')+diff+' W'}</td></tr>`}).join('');
+ for(const b of $('mmpRecords').querySelectorAll('[data-mmp-id]'))b.onclick=()=>{$('powerHistoryDialog').close();openDetail(b.dataset.mmpId)};
+ $('mmpCompareLegend').hidden=!reference;
+ paintMmpMonthly();
+}
+function openMmp(){ $('performanceDialog').close();$('powerHistoryDialog').showModal();try{paintMmp()}catch(e){console.error('Leistungshistorie:',e);$('mmpCoverage').textContent='Leistungshistorie konnte nicht berechnet werden: '+e.message}}
+$('mmpOpen').onclick=openMmp;
+$('mmpClose').onclick=()=>$('powerHistoryDialog').close();
+$('mmpBack').onclick=()=>{$('powerHistoryDialog').close();$('perfOpen').click()};
+for(const id of ['mmpRange','mmpBike','mmpCompare'])$(id).onchange=paintMmp;
+$('mmpHistoryDuration').onchange=paintMmpMonthly;
+let mmpResizeTimer;
+window.addEventListener('resize',()=>{clearTimeout(mmpResizeTimer);mmpResizeTimer=setTimeout(()=>{if($('powerHistoryDialog').open&&mmpView){$('mmpCurveChart').innerHTML=mmpCurveSvg(mmpView.current,mmpView.reference,$('mmpCurveChart').clientWidth);paintMmpMonthly()}},150)});
+
+function exportMmp(f){try{return mmpForFit(f)}catch(e){console.warn('Bestwerte nicht exportierbar:',e);return null}}
+function mmpDetail(f){
+ if(!isCycling(f?.sport))return '';
+ const p=exportMmp(f);
+ if(!p||!Object.keys(p.best).length)return '<h3>Bestwerte</h3><p class="hint">Keine auswertbaren Original-Leistungsfenster vorhanden.</p>';
+ return '<h3>Bestwerte · diese Fahrt</h3><div class="fit-grid">'+MMP_MAIN.map(d=>fitMetric(mmpLabel(d),mmpWatts(p.best[d]?.watts))).join('')+'</div><p class="hint">Vollständige Messfenster aus Originaldaten · '+(p.timeBasis==='active'?'aktive Trainingszeit':'aufgezeichnete Zeit')+'</p>';
+}
 
 </script></body></html>
