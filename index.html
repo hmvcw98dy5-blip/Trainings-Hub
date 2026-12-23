@@ -352,7 +352,7 @@ main{max-width:1900px;padding:10px clamp(14px,1.8vw,30px) 35px}
 .sync-health details{margin-top:8px}.sync-health .hint{margin:4px 0;line-height:1.45}
 .sync-diagnostic{white-space:pre-wrap;overflow-wrap:anywhere;max-height:200px;overflow:auto;background:rgba(127,127,127,.08);font-size:.87rem;padding:10px;border-radius:8px}
 .sync-health button{margin:5px 0}
-</style></head><body><header class="hub-status"><small>Training Hub · Version 0.10.61</small><span id="storage">Lokal gespeichert</span></header><main><div class="hub-topline">
+</style></head><body><header class="hub-status"><small>Training Hub · Version 0.10.62</small><span id="storage">Lokal gespeichert</span></header><main><div class="hub-topline">
   <div class="hub-brand"><span class="hub-bike">🚴</span><strong>Training Hub</strong></div>
   <div class="week-navigation"><button id="prev" aria-label="Vorherige Woche">‹</button><strong id="range"></strong><button id="next" aria-label="Nächste Woche">›</button><button id="current">Heute</button></div>
   <div class="hub-top-actions">
@@ -528,7 +528,7 @@ main{max-width:1900px;padding:10px clamp(14px,1.8vw,30px) 35px}
 <p class="hint">Einmal pro Woche reicht. Am besten morgens unter ähnlichen Bedingungen. Ausgelassene Wochen bleiben leer.</p>
 <form id="weightForm"><label>Datum<input id="weightDate" type="date" required></label><label>Gewicht (kg)<input id="weightKg" type="text" inputmode="decimal" placeholder="z. B. 74,2" required></label><label>Notiz (optional)<textarea id="weightNote" rows="2" maxlength="400"></textarea></label><div class="actions"><button class="primary" type="submit">Gewicht speichern</button><button id="weightDelete" type="button">Eintrag löschen</button></div><p id="weightStatus" role="status" class="hint"></p></form>
 <p id="weightSummary"></p><div id="weightChart"></div><p class="hint">Messpunkte nach Datum, ohne Glättung. W/kg nutzt die aktuelle FTP und den letzten vorhandenen Messwert, keine historische FTP.</p><div id="weightList"></div></dialog>
-<dialog id="syncDialog" class="recovery-dialog" aria-labelledby="syncHeading"><div class="journal-head"><h2 id="syncHeading">☁️ Synchronisation</h2><button id="syncClose" type="button">Schließen</button></div><p id="syncStatus" role="status">Noch nicht verbunden.</p><div class="sync-health"><div id="syncLastSuccess" class="hint">Letzter erfolgreicher Abgleich: noch nicht bekannt</div><div id="syncRetryInfo" class="hint" hidden></div><details id="syncDiagnosticDetails"><summary>Fehlerdiagnose</summary><pre id="syncDiagnostic" class="sync-diagnostic">Noch kein Fehler erfasst.</pre><button id="syncCopyDiagnostic" type="button">Diagnose kopieren</button><span id="syncCopyFeedback" class="hint" role="status"></span><p class="hint">Nur technische Angaben, keine Trainingsdaten, Kontodaten oder Schlüssel. Der letzte Fehler dieser App-Sitzung bleibt auch nach einem erfolgreichen Abgleich sichtbar.</p></details></div><details><summary>Einmalige Datenbank-Erweiterung · SQL kopieren</summary><p>Diese zusätzliche Einrichtung einmal im Supabase SQL Editor ausführen. Der bestehende Ausgangsbestand bleibt erhalten.</p><textarea id="syncSql" rows="8" readonly aria-label="SQL für Synchronisation"></textarea><button id="syncCopySql" type="button">SQL kopieren</button></details><p>Nur bei der erstmaligen Einrichtung: Zuerst auf dem iPad mit vollständigem Bestand aktivieren, danach auf dem iPhone die Cloud übernehmen. Vorher vollständige JSON-Sicherung erstellen. Bei Abgleichfehlern nicht neu einrichten.</p><div class="actions"><button id="syncMain" type="button">Mit diesem iPad-Bestand starten / fortsetzen</button><button id="syncReceiver" type="button">Cloud auf dieses Gerät übernehmen</button><button id="syncNow" type="button">Jetzt abgleichen</button><button id="syncPause" type="button">Synchronisation pausieren</button><button id="syncRecovery" type="button">Lokale Wiederherstellungspunkte exportieren</button></div><p class="hint">Abgleich normalerweise alle 15 Sekunden bei geöffneter App und Internetverbindung. Bei vorübergehenden Cloud-Fehlern erfolgen neue Abgleichversuche in größeren Abständen. Während Eingaben oder Yoga-/Krafttraining wird die Übernahme verschoben. Empfangene Änderungen aktualisieren die Ansicht. Offline-Änderungen bleiben lokal gespeichert. Keine Synchronisation, während Safari geschlossen ist.</p><div id="syncConflicts"></div><button id="syncResolve" type="button" hidden>Auswahl anwenden und abgleichen</button></dialog>
+<dialog id="syncDialog" class="recovery-dialog" aria-labelledby="syncHeading"><div class="journal-head"><h2 id="syncHeading">☁️ Synchronisation</h2><button id="syncClose" type="button">Schließen</button></div><p id="syncStatus" role="status">Noch nicht verbunden.</p><div id="syncLocalSpace" class="hint">Speicherübersicht wird ermittelt.</div><div class="sync-health"><div id="syncLastSuccess" class="hint">Letzter erfolgreicher Abgleich: noch nicht bekannt</div><div id="syncRetryInfo" class="hint" hidden></div><details id="syncDiagnosticDetails"><summary>Fehlerdiagnose</summary><pre id="syncDiagnostic" class="sync-diagnostic">Noch kein Fehler erfasst.</pre><button id="syncCopyDiagnostic" type="button">Diagnose kopieren</button><span id="syncCopyFeedback" class="hint" role="status"></span><p class="hint">Nur technische Angaben, keine Trainingsdaten, Kontodaten oder Schlüssel. Der letzte Fehler dieser App-Sitzung bleibt auch nach einem erfolgreichen Abgleich sichtbar.</p></details></div><details><summary>Einmalige Datenbank-Erweiterung · SQL kopieren</summary><p>Diese zusätzliche Einrichtung einmal im Supabase SQL Editor ausführen. Der bestehende Ausgangsbestand bleibt erhalten.</p><textarea id="syncSql" rows="8" readonly aria-label="SQL für Synchronisation"></textarea><button id="syncCopySql" type="button">SQL kopieren</button></details><p>Nur bei der erstmaligen Einrichtung: Zuerst auf dem iPad mit vollständigem Bestand aktivieren, danach auf dem iPhone die Cloud übernehmen. Vorher vollständige JSON-Sicherung erstellen. Bei Abgleichfehlern nicht neu einrichten.</p><div class="actions"><button id="syncMain" type="button">Mit diesem iPad-Bestand starten / fortsetzen</button><button id="syncReceiver" type="button">Cloud auf dieses Gerät übernehmen</button><button id="syncNow" type="button">Jetzt abgleichen</button><button id="syncPause" type="button">Synchronisation pausieren</button><button id="syncRecovery" type="button">Lokale Wiederherstellungspunkte exportieren</button></div><p class="hint">Abgleich normalerweise alle 15 Sekunden bei geöffneter App und Internetverbindung. Bei vorübergehenden Cloud-Fehlern erfolgen neue Abgleichversuche in größeren Abständen. Während Eingaben oder Yoga-/Krafttraining wird die Übernahme verschoben. Empfangene Änderungen aktualisieren die Ansicht. Offline-Änderungen bleiben lokal gespeichert. Keine Synchronisation, während Safari geschlossen ist.</p><div id="syncConflicts"></div><button id="syncResolve" type="button" hidden>Auswahl anwenden und abgleichen</button></dialog>
 <div id="syncOverlay" hidden style="position:fixed;inset:0;z-index:10000;background:rgba(255,255,255,.97);padding:15vh 10vw;overflow:auto"><h2 id="syncOverlayText">Daten werden übernommen …</h2><button type="button" onclick="location.reload()">Seite neu laden</button></div>
 <dialog id="cloudDialog" class="recovery-dialog" aria-labelledby="cloudHeading"><div class="journal-head"><h2 id="cloudHeading">☁️ Geräte verbinden · Einrichtung</h2><button id="cloudClose" type="button">Schließen</button></div>
 <p>Schritt 1: Private Verbindung einrichten und iPad-Ausgangsdaten sichern. Die automatische Synchronisation wird separat unter „Synchronisation“ aktiviert.</p>
@@ -566,6 +566,101 @@ main{max-width:1900px;padding:10px clamp(14px,1.8vw,30px) 35px}
 </dialog>
 
 <script>
+(async()=>{
+// 0.10.62: move bulky, losslessly stored data out of localStorage. The existing sync DB is upgraded, so old app versions cannot perform a stale sync against an empty FIT store.
+const HUB_LARGE_KEYS=['training-hub-fit-summary-v1','training-hub-custom-photos-v1'];
+const HUB_LARGE_PREFIX='training-hub-idb-v2:';
+const hubLargeValues=new Map(),hubLargeSizes=new Map();
+let hubLargeBusy=0,hubLargeChannel=null;
+class HubStorageError extends Error{
+ constructor(area,cause){const quota=cause?.name==='QuotaExceededError'||cause?.code===22||/quota|speicherlimit/i.test(cause?.message||'');super(quota?'Lokales Speicherlimit erreicht · '+area+'.':'Lokale Speicherung nicht möglich · '+area+'.');this.name='HubStorageError';this.area=area;this.quota=quota;this.cause=cause;}
+}
+function hubOpenDb(){return new Promise((resolve,reject)=>{
+ let abandoned=false;
+ const r=indexedDB.open('training-hub-device-sync-v1',2);
+ r.onupgradeneeded=()=>{const db=r.result;if(!db.objectStoreNames.contains('meta'))db.createObjectStore('meta');if(!db.objectStoreNames.contains('recovery'))db.createObjectStore('recovery',{autoIncrement:true});if(!db.objectStoreNames.contains('large'))db.createObjectStore('large')};
+ r.onblocked=()=>{abandoned=true;reject(Error('Bitte alle weiteren Training-Hub-Tabs schließen und neu laden.'))};
+ r.onsuccess=()=>{if(abandoned){r.result.close();return}r.result.onversionchange=()=>r.result.close();resolve(r.result)};
+ r.onerror=()=>reject(r.error||Error('Lokaler Datenbankspeicher nicht verfügbar.'));
+})}
+function hubLargeObject(raw){
+ if(raw==null)return '{}';
+ const data=JSON.parse(raw);
+ if(!data||typeof data!=='object'||Array.isArray(data))throw Error('Ungültiges lokales Datenformat.');
+ return raw;
+}
+function hubLargeMarker(raw){return typeof raw==='string'&&raw.startsWith(HUB_LARGE_PREFIX)}
+async function hubLargeTransaction(mode,values=null){
+ const db=await hubOpenDb();
+ try{return await new Promise((resolve,reject)=>{
+  const tx=db.transaction('large',mode==='read'?'readonly':'readwrite'),store=tx.objectStore('large');
+  const output=Object.create(null);let fault=null;
+  const fail=e=>{fault=e;try{tx.abort()}catch{}};
+  tx.oncomplete=()=>resolve(output);
+  tx.onabort=()=>reject(fault||tx.error||Error('Datenbanktransaktion abgebrochen.'));
+  for(const key of HUB_LARGE_KEYS){
+   const req=store.get(key);
+   req.onsuccess=()=>{
+    try{
+     const existing=req.result;
+     if(mode==='init'){
+      const legacy=values[key];
+      if(existing===undefined){
+       if(hubLargeMarker(legacy))throw Error('Vorhandener Datenbankbestand fehlt. Keine leeren Daten angelegt.');
+       const raw=hubLargeObject(legacy);store.put(raw,key);output[key]=raw;
+      }else{
+       const raw=hubLargeObject(existing);
+       if(legacy!==null&&!hubLargeMarker(legacy)&&legacy!==raw)throw Error('Zwei unterschiedliche lokale Bestände gefunden. Keine Daten überschrieben.');
+       output[key]=raw;
+      }
+     }else if(mode==='write'){
+      if(existing===undefined||existing!==hubLargeValues.get(key))throw Error('Ein anderer Tab hat den Datenbestand geändert. Bitte neu laden.');
+      const raw=Object.prototype.hasOwnProperty.call(values,key)?hubLargeObject(values[key]):existing;
+      output[key]=raw;if(raw!==existing)store.put(raw,key);
+     }else{
+      if(existing===undefined)throw Error('Datenbankbestand nicht vorhanden.');
+      output[key]=hubLargeObject(existing);
+     }
+    }catch(e){fail(e)}
+   };
+  }
+ });
+ }finally{db.close()}
+}
+async function hubInitLargeStorage(){
+ const legacy=Object.fromEntries(HUB_LARGE_KEYS.map(k=>[k,localStorage.getItem(k)]));
+ const stored=await hubLargeTransaction('init',legacy),verified=await hubLargeTransaction('read');
+ // Release the legacy copy only after a committed transaction AND an independent verified read.
+ for(const k of HUB_LARGE_KEYS)if(stored[k]!==verified[k])throw Error('Speicherübernahme konnte nicht bestätigt werden.');
+ for(const k of HUB_LARGE_KEYS){
+  const current=localStorage.getItem(k);
+  if(current!==legacy[k]&&current!==HUB_LARGE_PREFIX+'migrated')throw Error('Lokaler Bestand wurde während der Übernahme verändert.');
+  hubLargeValues.set(k,verified[k]);hubLargeSizes.set(k,new Blob([verified[k]]).size);
+ }
+ for(const k of [...HUB_LARGE_KEYS].sort((a,b)=>(legacy[b]?.length||0)-(legacy[a]?.length||0)))if(!hubLargeMarker(localStorage.getItem(k)))localStorage.setItem(k,HUB_LARGE_PREFIX+'migrated');
+}
+function hubLargeRead(key){if(!hubLargeValues.has(key))throw Error('Datenbank nicht bereit.');return hubLargeValues.get(key)}
+async function hubLargeWriteMany(values){
+ if(hubLargeBusy)throw Error('Eine Speicherung läuft bereits. Bitte erneut versuchen.');
+ hubLargeBusy++;
+ try{
+  const result=await hubLargeTransaction('write',values);
+  for(const k of HUB_LARGE_KEYS){
+   if(result[k]===hubLargeValues.get(k))continue;
+   hubLargeValues.set(k,result[k]);hubLargeSizes.set(k,new Blob([result[k]]).size);
+   try{localStorage.setItem(k,HUB_LARGE_PREFIX+crypto.randomUUID())}catch{}
+   try{hubLargeChannel?.postMessage({changed:true})}catch{}
+  }
+ }catch(e){throw new HubStorageError('IndexedDB · FIT / Übungsbilder',e)}finally{hubLargeBusy--}
+}
+async function hubLargeWrite(key,value){return hubLargeWriteMany({[key]:value})}
+const startupOverlay=document.getElementById('syncOverlay');
+startupOverlay.hidden=false;document.getElementById('syncOverlayText').textContent='Lokalen Trainingsbestand prüfen …';
+try{await hubInitLargeStorage()}catch(e){
+ document.getElementById('syncOverlayText').textContent='Lokaler Speicher konnte nicht sicher geöffnet werden. '+e.message+' Bitte andere Training-Hub-Tabs schließen und neu laden. Keine Browserdaten löschen.';
+ return;
+}
+startupOverlay.hidden=true;
 const VIEW_KEY='training-hub-view-v1';let viewMode='compact';try{viewMode=localStorage.getItem(VIEW_KEY)==='expanded'?'expanded':'compact'}catch{}function applyView(){document.body.classList.toggle('mode-compact',viewMode==='compact');document.body.classList.toggle('mode-expanded',viewMode==='expanded');for(const [id,mode] of [['compactView','compact'],['expandedView','expanded']]){let el=document.getElementById(id);el.classList.toggle('active',viewMode===mode);el.setAttribute('aria-pressed',String(viewMode===mode))}}document.getElementById('compactView').onclick=()=>{viewMode='compact';try{localStorage.setItem(VIEW_KEY,viewMode)}catch{}applyView()};document.getElementById('expandedView').onclick=()=>{viewMode='expanded';try{localStorage.setItem(VIEW_KEY,viewMode)}catch{}applyView()};applyView();const KEY='training-hub-v1';const YOGA_RESULTS_KEY='training-hub-yoga-results-v1';let yogaResults={};try{const v=JSON.parse(localStorage.getItem(YOGA_RESULTS_KEY)||'{}');if(v&&typeof v==='object'&&!Array.isArray(v))yogaResults=v}catch{}function saveYogaResults(){try{localStorage.setItem(YOGA_RESULTS_KEY,JSON.stringify(yogaResults))}catch{alert('Yoga-Ergebnis konnte nicht gespeichert werden. Bitte Speicherplatz prüfen.')}}const FTP_KEY='training-hub-ftp-v1';let activeDetailId=null;const $=id=>document.getElementById(id);const pad=n=>String(n).padStart(2,'0');const dateStr=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;const fromStr=s=>new Date(s+'T12:00:00');const monday=d=>{let x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);return x};const addDays=(d,n)=>{let x=new Date(d);x.setDate(x.getDate()+n);return x};const format=d=>new Intl.DateTimeFormat('de-DE',{day:'2-digit',month:'2-digit'}).format(d);const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let weekStart=monday(new Date());let sessions=[];try{const raw=JSON.parse(localStorage.getItem(KEY)||'[]');sessions=Array.isArray(raw)?raw:[]}catch{};const BIKE_NAMES=Object.freeze({indoor:'Indoor / Rolle',road:'Rennrad',gravel:'Gravelbike',cargo:'Lastenrad'});
 function isCycling(type){return type==='bike'||type==='commute'}
 function cleanBikeId(value){return typeof value==='string'&&Object.prototype.hasOwnProperty.call(BIKE_NAMES,value)?value:null}
@@ -659,10 +754,10 @@ if(Array.isArray(data.nutritionProducts)&&confirm('Gespeicherte Ernährungsprodu
 if(data.nutritionPlans&&typeof data.nutritionPlans==='object'&&!Array.isArray(data.nutritionPlans)&&confirm('Gespeicherte Verpflegungspläne und Rückmeldungen aus dieser Datei übernehmen?')){nutritionPlans={...nutritionPlans,...data.nutritionPlans};persistNutrition()}
 if(Array.isArray(data.yogaTemplates)&&confirm('Eigene Yoga-Routinen aus der Sicherung übernehmen?')){const merged=[...yogaTemplates];for(const raw of data.yogaTemplates){const t=cleanYogaTemplate(raw);if(!t)continue;const i=merged.findIndex(x=>x.id===t.id);if(i<0)merged.push(t);else merged[i]=t}storeYogaTemplates(merged)}
 if(data.ftp!=null&&Number(data.ftp)>=50&&Number(data.ftp)<=700&&confirm('FTP aus der Sicherung übernehmen?')){$('ftp').value=Number(data.ftp);localStorage.setItem(FTP_KEY,String(Number(data.ftp)))}
-if(data.customPhotos&&typeof data.customPhotos==='object'&&!Array.isArray(data.customPhotos)&&confirm('Eigene Übungsbilder aus der Sicherung übernehmen?')){const next={...customPhotos};for(const [id,img] of Object.entries(data.customPhotos)){if(EXERCISES[id]&&typeof img==='string'&&/^data:image\/(png|jpeg|webp);base64,/.test(img)&&img.length<5e6)next[id]=img}localStorage.setItem(PHOTO_KEY,JSON.stringify(next));customPhotos=next;currentPhotoExercise=null;}
+if(data.customPhotos&&typeof data.customPhotos==='object'&&!Array.isArray(data.customPhotos)&&confirm('Eigene Übungsbilder aus der Sicherung übernehmen?')){const next={...customPhotos};for(const [id,img] of Object.entries(data.customPhotos)){if(EXERCISES[id]&&typeof img==='string'&&/^data:image\/(png|jpeg|webp);base64,/.test(img)&&img.length<5e6)next[id]=img}await hubLargeWrite(PHOTO_KEY,JSON.stringify(next));customPhotos=next;currentPhotoExercise=null;}
 if(data.yogaResults&&typeof data.yogaResults==='object'&&!Array.isArray(data.yogaResults)&&confirm('Gespeicherte Yoga-Abschlüsse aus dieser Datei übernehmen?')){yogaResults={...yogaResults,...data.yogaResults};saveYogaResults()}
 if(data.journalEntries&&typeof data.journalEntries==='object'&&!Array.isArray(data.journalEntries)&&confirm('Trainingstagebuch aus dieser Datei übernehmen?')){for(const [id,entry] of Object.entries(data.journalEntries)){if(entry&&typeof entry==='object')journalEntries[id]=cleanJournalEntry(entry)}saveJournal();}
-if(data.fitResults&&typeof data.fitResults==='object'&&!Array.isArray(data.fitResults)&&confirm('Gespeicherte FIT-Auswertungen aus dieser Datei übernehmen?')){for(const [id,result] of Object.entries(data.fitResults)){if(result&&typeof result==='object'&&Array.isArray(result.points))fitResults[id]=result}saveFitResults();}
+if(data.fitResults&&typeof data.fitResults==='object'&&!Array.isArray(data.fitResults)&&confirm('Gespeicherte FIT-Auswertungen aus dieser Datei übernehmen?')){const next={...fitResults};for(const [id,result] of Object.entries(data.fitResults)){if(result&&typeof result==='object'&&Array.isArray(result.points))next[id]=result}await saveFitResults(next);}
 if(Array.isArray(data.seasonEvents)&&confirm('Saisontermine aus dieser Sicherung ergänzen bzw. aktualisieren?')){mergeSeasonEvents(data.seasonEvents);if(data.seasonImages&&typeof data.seasonImages==='object'&&!Array.isArray(data.seasonImages)){if(confirm('Auch die Eventbilder aus dieser Sicherung übernehmen?')){let count=0;for(const [id,img] of Object.entries(data.seasonImages)){if(seasonEvents.some(e=>e.id===id)&&typeof img==='string'&&img.startsWith('data:image/')&&img.length<5e6){await eventImageAction('put',id,img);count++}}$('notice').textContent=count+' Eventbilder wiederhergestellt.';refreshDashboardPhoto()}}}
 if(data.seasonPlans&&typeof data.seasonPlans==='object'&&!Array.isArray(data.seasonPlans)&&confirm('Trainingsphasen aus dieser Sicherung übernehmen?')){let restored=0;for(const [id,p] of Object.entries(data.seasonPlans)){try{const clean=validateSeasonPlan(p);if(seasonEvents.some(ev=>ev.id===id&&ev.id===clean.event.id)){seasonPlans[id]=clean;restored++}}catch(err){console.warn('Ungültiger Saisonplan',id,err)}}if(restored){persistSeasonPlans();renderSeasonCountdown()}}
 if(data.sleepEntries&&typeof data.sleepEntries==='object'&&!Array.isArray(data.sleepEntries)&&confirm('Schlafdaten aus der Sicherung übernehmen?')){importSleepRecords(data.sleepEntries);}
@@ -835,7 +930,7 @@ function soundCue(kind='start'){
  for(const n of notes){const osc=playerAudio.createOscillator(),g=playerAudio.createGain();osc.type='sine';osc.frequency.value=n.hz;g.gain.setValueAtTime(.0001,now+n.t);g.gain.exponentialRampToValueAtTime(.075,now+n.t+.012);g.gain.exponentialRampToValueAtTime(.0001,now+n.t+n.d);osc.connect(g);g.connect(playerAudio.destination);osc.start(now+n.t);osc.stop(now+n.t+n.d+.02);}
  }catch(e){console.warn('Audio nicht verfügbar',e)}
 }
-const PHOTO_KEY='training-hub-custom-photos-v1';let customPhotos={};try{customPhotos=JSON.parse(localStorage.getItem(PHOTO_KEY)||'{}')||{}}catch{}
+const PHOTO_KEY='training-hub-custom-photos-v1';let customPhotos={};try{customPhotos=JSON.parse(hubLargeRead(PHOTO_KEY)||'{}')||{}}catch{}
 let currentPhotoExercise=null;
 function paintPhoto(exerciseId){
  if(currentPhotoExercise===exerciseId)return;currentPhotoExercise=exerciseId;
@@ -853,8 +948,8 @@ $('photoFile').onchange=async e=>{
  if(!file.type.startsWith('image/'))return alert('Bitte eine Bilddatei auswählen.');
  const bitmap=await createImageBitmap(file).catch(()=>null);if(!bitmap)return alert('Bild konnte nicht geöffnet werden.');
  const max=760,ratio=Math.min(1,max/Math.max(bitmap.width,bitmap.height));const c=document.createElement('canvas');c.width=Math.round(bitmap.width*ratio);c.height=Math.round(bitmap.height*ratio);c.getContext('2d').drawImage(bitmap,0,0,c.width,c.height);bitmap.close();
- const value=c.toDataURL('image/jpeg',.76),id=currentPhotoExercise;customPhotos[id]=value;
- try{localStorage.setItem(PHOTO_KEY,JSON.stringify(customPhotos))}catch{delete customPhotos[id];alert('Bild zu groß für lokalen Speicher. Bitte ein kleineres Foto wählen.');return;}
+ const value=c.toDataURL('image/jpeg',.76),id=currentPhotoExercise,next={...customPhotos,[id]:value};
+ try{await hubLargeWrite(PHOTO_KEY,JSON.stringify(next));customPhotos=next}catch{alert('Bild konnte nicht dauerhaft gespeichert werden.');return;}
  currentPhotoExercise=null;paintPhoto(id);e.target.value='';
 };
 
@@ -1012,7 +1107,7 @@ $('strengthRestStart').onclick=()=>{stopStrengthRest();strengthRestRemaining=str
 function tickStrengthRest(){if(!strengthRestRunning)return;strengthRestRemaining=Math.max(0,(strengthRestDeadline-Date.now())/1000);paintStrengthRest();if(strengthRestRemaining<=0){stopStrengthRest();soundCue('end')}}
 $('strengthRestPause').onclick=()=>{if(strengthRestRunning){strengthRestRemaining=Math.max(0,(strengthRestDeadline-Date.now())/1000);stopStrengthRest()}else if(strengthRestRemaining>0){strengthRestRunning=true;strengthRestDeadline=Date.now()+strengthRestRemaining*1000;strengthRestInterval=setInterval(tickStrengthRest,200)}paintStrengthRest()};
 $('strengthRestReset').onclick=()=>{stopStrengthRest();strengthRestRemaining=strengthPause();paintStrengthRest()};
-$('strengthPhotoFile').onchange=async e=>{const file=e.target.files?.[0],p=strengthState;if(!file||!p)return;try{const bmp=await createImageBitmap(file),ratio=Math.min(1,640/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*ratio);c.height=Math.round(bmp.height*ratio);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);bmp.close();customPhotos['strength-'+p.routine[p.index].exerciseId]=c.toDataURL('image/jpeg',.7);localStorage.setItem(PHOTO_KEY,JSON.stringify(customPhotos));showStrengthExercise()}catch{alert('Bild konnte nicht gespeichert werden.')}finally{e.target.value=''}};
+$('strengthPhotoFile').onchange=async e=>{const file=e.target.files?.[0],p=strengthState;if(!file||!p)return;try{const bmp=await createImageBitmap(file),ratio=Math.min(1,640/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*ratio);c.height=Math.round(bmp.height*ratio);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);bmp.close();const next={...customPhotos,['strength-'+p.routine[p.index].exerciseId]:c.toDataURL('image/jpeg',.7)};await hubLargeWrite(PHOTO_KEY,JSON.stringify(next));customPhotos=next;showStrengthExercise()}catch{alert('Bild konnte nicht gespeichert werden.')}finally{e.target.value=''}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&strengthRestRunning){strengthRestRemaining=Math.max(0,(strengthRestDeadline-Date.now())/1000);stopStrengthRest();paintStrengthRest()}});
 
 
@@ -1220,9 +1315,9 @@ $('zwoFile').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;
 // FIT beta: self-contained, offline binary reader for standard Garmin FIT activity files.
 // No external libraries. FIT developer fields are skipped; unknown messages ignored.
 const FIT_STORE='training-hub-fit-summary-v1';
-let fitResults={};try{const d=JSON.parse(localStorage.getItem(FIT_STORE)||'{}');if(d&&typeof d==='object'&&!Array.isArray(d))fitResults=d}catch{}
+let fitResults={};try{const d=JSON.parse(hubLargeRead(FIT_STORE)||'{}');if(d&&typeof d==='object'&&!Array.isArray(d))fitResults=d}catch{}
 let pendingFit=null;
-function saveFitResults(){try{localStorage.setItem(FIT_STORE,JSON.stringify(fitResults))}catch{alert('FIT-Kennzahlen konnten nicht gespeichert werden. Bitte JSON-Sicherung erstellen oder lokalen Speicher prüfen.')}}
+async function saveFitResults(next=fitResults){await hubLargeWrite(FIT_STORE,JSON.stringify(next));fitResults=next;}
 function fitCRC(bytes,start,end){let crc=0;const table=[0x0,0xcc01,0xd801,0x1400,0xf001,0x3c00,0x2800,0xe401,0xa001,0x6c00,0x7800,0xb401,0x5000,0x9c01,0x8801,0x4400];for(let i=start;i<end;i++){let b=bytes[i];let t=table[crc&15];crc=(crc>>4)&0x0fff;crc^=t^table[b&15];t=table[crc&15];crc=(crc>>4)&0x0fff;crc^=t^table[(b>>4)&15];}return crc&65535}
 function fitSportToType(sport,subSport){
  const n=Number(sport);
@@ -1501,15 +1596,15 @@ $('fitPaste').onclick=async()=>{
  }catch(err){$('fitStatus').textContent='Einfügen nicht möglich: '+err.message;}
 };
 
-$('fitSave').onclick=()=>{if(!pendingFit)return;const f=pendingFit;let id=$('fitSession').value,s=sessions.find(x=>x.id===id),isNew=id==='__new__';
+$('fitSave').onclick=async()=>{if(hubLargeBusy||!pendingFit)return;const f=pendingFit;let id=$('fitSession').value,s=sessions.find(x=>x.id===id),isNew=id==='__new__';
  if(!isNew&&!fitMatchesSession(s,f)){alert('Bitte eine Einheit mit passender Sportart auswählen.');return}
  const duplicate=Object.entries(fitResults).find(([existingId,existing])=>fitSameActivity(existing,f)&&existingId!==id);
  if(duplicate){const existing=sessions.find(x=>x.id===duplicate[0]);alert('Diese Aufzeichnung wurde bereits gespeichert'+(existing?' bei „'+existing.title+'“':'')+'. Kein zweiter Eintrag angelegt.');return}
  if(isNew){const title=$('fitNewTitle').value.trim();if(!title){alert('Bitte einen Titel für die neue Aktivität eingeben.');return}id=crypto.randomUUID();s={id,date:f.date,title:title.slice(0,100),type:f.sport,minutes:Math.max(1,Math.round(f.duration/60)),description:'Importiert aus '+(f.format||'FIT')+' · '+(f.fileName||'Aktivität'),steps:[],routine:[],strengthRoutine:[],status:'done',source:'extra',keySession:false};}
  else if(fitResults[id]&&!confirm('Für diese Einheit existiert bereits eine FIT-/TCX-Auswertung. Ersetzen?'))return;
- if(isCycling(s.type))s.bikeId=cleanBikeId($('fitBike').value);
+ const selectedBike=isCycling(s.type)?cleanBikeId($('fitBike').value):null;
  const prev=journalEntries[id]||{};const result={...f,activityIdentity:fitIdentity(f),ftpAtImport:f.sport==='bike'?Math.max(50,Math.min(700,Number($('fitFtp').value)||getFtp())):null};
- Object.assign(result,fitMetricsAtFtp(result,result.ftpAtImport));result.powerZones=exportPowerZones(result);result.aerobicEfficiency=exportEfficiency(result);delete result.zoneImportRecords;fitResults[id]=result;saveFitResults();journalEntries[id]=cleanJournalEntry({sessionId:id,minutes:Math.max(1,Math.round(f.duration/60)),rpe:selectedFitRpe()??prev.rpe??'',feeling:prev.feeling||'',notes:prev.notes||'',savedAt:new Date().toISOString()});saveJournal();
+ Object.assign(result,fitMetricsAtFtp(result,result.ftpAtImport));result.powerZones=exportPowerZones(result);result.aerobicEfficiency=exportEfficiency(result);delete result.zoneImportRecords;try{$('fitSave').disabled=true;await saveFitResults({...fitResults,[id]:result})}catch(e){$('fitStatus').textContent='FIT konnte nicht gespeichert werden: '+e.message;return}finally{$('fitSave').disabled=false}if(isCycling(s.type))s.bikeId=selectedBike;journalEntries[id]=cleanJournalEntry({sessionId:id,minutes:Math.max(1,Math.round(f.duration/60)),rpe:selectedFitRpe()??prev.rpe??'',feeling:prev.feeling||'',notes:prev.notes||'',savedAt:new Date().toISOString()});saveJournal();
  if(isNew)sessions.push(s);else s.status='done';save();render();fitSessionOptions();$('fitSession').value=id;fitSelectionChanged();$('fitStatus').textContent='✓ '+(isNew?'Zusätzliche Aktivität angelegt':'Mit geplanter Einheit verknüpft')+' und im Trainingstagebuch gespeichert. Keine Doppelzählung.';$('notice').textContent='Trainingsdatei gespeichert.';
 };
 
@@ -1534,7 +1629,7 @@ function chatSessionRecord(s,fitOverride){const f=fitOverride===undefined?fitRes
  fit:exportFit(f),strength:strengthExportV2(s),nutrition:exportNutrition(s.id)
 }}
 function chatPackage(rows,kind){const sessionIds=new Set(rows.map(x=>x.sessionId));const usedProducts=new Set();for(const id of sessionIds){const p=nutritionPlans[id];if(!p)continue;for(const item of (Array.isArray(p.items)?p.items:[])){if(item.productId)usedProducts.add(item.productId);if(item.id)usedProducts.add(item.id)}}
- return {format:'training-hub-chat-export',schemaVersion:2,exportType:kind,createdAt:new Date().toISOString(),source:'Training Hub 0.10.61',
+ return {format:'training-hub-chat-export',schemaVersion:2,exportType:kind,createdAt:new Date().toISOString(),source:'Training Hub 0.10.62',
  privacy:'Manueller Export. Die Datei verbleibt lokal, bis du sie selbst teilst. Enthält persönliche Trainingsnotizen; vor dem Teilen prüfen.',
  interpretationNotes:['Geplante Schritte sind Soll-Werte; FIT-Daten sind Ist-Werte.','FIT-Zeitreihen sind reduziert und können Pausen und Intervallgrenzen nur angenähert darstellen.','Fehlende Messwerte sind null, nicht 0.','Nur vorhandene Ernährungs- und Kraftdaten sind enthalten.','RPE 1–10 ist die subjektive Anstrengung der gesamten Einheit; subjectiveLoadAU = tatsächliche Dauer in Minuten × RPE. Fehlende RPE ist null.'],
  markedPeriods:breakPeriods.filter(b=>rows.some(s=>s.date>=b.start&&s.date<=b.end)).map(b=>({...b})),sessions:rows,nutritionProducts:nutritionProducts.filter(p=>usedProducts.has(p.id)).map(p=>({...p}))}
@@ -1715,7 +1810,7 @@ function libraryEntries(){return [...Object.entries(EXERCISES).map(([id,e])=>({i
 let libraryPhotoTarget=null;
 function renderLibrary(){const q=$('librarySearch').value.trim().toLocaleLowerCase('de'),cat=$('libraryCategory').value,items=libraryEntries().filter(e=>(cat==='all'||cat===e.category||STRENGTH_LIBRARY[e.id]?.category===cat)&&(e.name.toLocaleLowerCase('de').includes(q)||e.id.toLowerCase().includes(q)));$('libraryCount').textContent=items.length+' Übungen · Kennungen für den JSON-Import';const grid=$('libraryGrid');grid.replaceChildren();for(const ex of items){const card=document.createElement('article');card.className='library-card';const photoKey=ex.category==='strength'?'strength-'+ex.id:ex.id;const img=document.createElement('img');img.alt='Übungsdarstellung: '+ex.name;img.src=customPhotos[photoKey]||exerciseImage(ex.id,ex.category);img.onerror=()=>{img.onerror=null;img.src=ex.category==='strength'?strengthPendingImage():offlineExerciseImage(ex.id,ex.category)};const content=document.createElement('div');const name=document.createElement('strong');name.textContent=ex.name;const tag=document.createElement('code');tag.textContent=ex.id;const tip=document.createElement('p');tip.textContent=ex.tip;const button=document.createElement('button');button.textContent='📷 Eigenes Bild';button.onclick=()=>{libraryPhotoTarget=photoKey;$('libraryPhotoFile').click()};content.append(name,tag,tip);if(ex.category==='strength'){const info=STRENGTH_LIBRARY[ex.id];for(const [label,value] of [['Kategorie',({legs:'Unterkörper',upper:'Oberkörper',core:'Core'})[info.category]],['Rolle',info.role],['Bewegung',info.pattern],['Muskeln',info.muscles],['Geräte',info.equipment],['Ausführung',info.perSide?'Links / rechts':'Beidseitig']]){const p=document.createElement('p');p.textContent=label+': '+value;content.append(p)}}content.append(button);card.append(img,content);grid.append(card);card.tabIndex=0;const show=()=>{grid.querySelectorAll('.library-card').forEach(c=>c.classList.toggle('selected',c===card));const detail=$('libraryDetail');detail.replaceChildren();const heading=document.createElement('h3');heading.textContent=ex.name;const large=img.cloneNode();large.onerror=img.onerror;const copy=content.cloneNode(true);copy.querySelector('button').onclick=button.onclick;detail.append(heading,large,copy)};card.onclick=show;card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}};if(grid.children.length===1)show()}if(!items.length)$('libraryDetail').replaceChildren()}
 $('libraryOpenBtn').onclick=()=>{renderLibrary();$('libraryDialog').showModal()};$('libraryCloseBtn').onclick=()=>$('libraryDialog').close();$('librarySearch').oninput=renderLibrary;$('libraryCategory').onchange=renderLibrary;
-$('libraryPhotoFile').onchange=async e=>{const f=e.target.files?.[0],key=libraryPhotoTarget;if(!f||!key)return;try{const bitmap=await createImageBitmap(f),scale=Math.min(1,640/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement('canvas');canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();customPhotos[key]=canvas.toDataURL('image/jpeg',.68);localStorage.setItem(PHOTO_KEY,JSON.stringify(customPhotos));renderLibrary();currentPhotoExercise=null}catch(err){alert('Foto konnte nicht gespeichert werden: '+err.message)}finally{e.target.value='';libraryPhotoTarget=null}};
+$('libraryPhotoFile').onchange=async e=>{const f=e.target.files?.[0],key=libraryPhotoTarget;if(!f||!key)return;try{const bitmap=await createImageBitmap(f),scale=Math.min(1,640/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement('canvas');canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();const next={...customPhotos,[key]:canvas.toDataURL('image/jpeg',.68)};await hubLargeWrite(PHOTO_KEY,JSON.stringify(next));customPhotos=next;renderLibrary();currentPhotoExercise=null}catch(err){alert('Foto konnte nicht gespeichert werden: '+err.message)}finally{e.target.value='';libraryPhotoTarget=null}};
 $('libraryCopyIds').onclick=()=>{const lines=libraryEntries().map(e=>`${e.category}: ${e.id} — ${e.name}`).join('\n');navigator.clipboard?.writeText(lines).then(()=>{$('libraryCount').textContent='Kennungen in die Zwischenablage kopiert.'}).catch(()=>{downloadBlob(lines,'training-hub-uebungskennungen.txt','text/plain')})||downloadBlob(lines,'training-hub-uebungskennungen.txt','text/plain')};
 const LIBRARY_DEMO={version:7,sessions:[{id:'library-test-yoga',date:'2026-10-26',title:'Yoga – Beweglichkeit',type:'yoga',minutes:12,description:'Geführte Mobility-Einheit mit hinterlegten Übungsbildern.',routine:[{exerciseId:'reach_up',seconds:30},{exerciseId:'toe_touch',seconds:30},{exerciseId:'chest_opener',seconds:30},{exerciseId:'wide_fold',seconds:30},{exerciseId:'side_lunge',seconds:30,sides:true},{exerciseId:'low_lunge',seconds:40,sides:true},{exerciseId:'upward_dog',seconds:30},{exerciseId:'childpose',seconds:45}],steps:[],status:'planned'},{id:'library-test-strength',date:'2026-10-27',title:'Kraft – Ganzkörper',type:'strength',minutes:30,description:'Moderate Krafttrainingseinheit, Technik vor Last.',strengthRoutine:[{exerciseId:'goblet',sets:3,reps:10,kg:12},{exerciseId:'rdl',sets:3,reps:10,kg:16},{exerciseId:'row',sets:3,reps:10,kg:10},{exerciseId:'sideplank',sets:2,reps:30,kg:0},{exerciseId:'safetybar_squat',sets:2,reps:8,kg:null},{exerciseId:'bulgarian_split_squat',sets:2,reps:8,kg:null},{exerciseId:'calf_raise',sets:2,reps:12,kg:null},{exerciseId:'pallof_press',sets:2,reps:10,kg:null}],steps:[],status:'planned'}]};
 
@@ -2195,7 +2290,14 @@ function syncTime(value){if(!value)return 'noch nicht bekannt';const d=new Date(
 function syncDiagnosticText(){
  const d=syncLastFailure;
  if(!d)return 'Noch kein Fehler erfasst.';
- return ['Zeit: '+syncTime(d.at),'Vorgang: '+d.operation,d.httpStatus!=null?'HTTP: '+d.httpStatus:null,d.kind?'Fehlertyp: '+d.kind:null,d.errorCode?'Code: '+d.errorCode:null,d.requestId?'Request-ID: '+d.requestId:null,d.durationMs!=null?'Anfragedauer: '+(d.durationMs/1000).toFixed(2)+' s':null,d.requestBytes>0?'Anfragegröße: '+(d.requestBytes/1048576).toFixed(2)+' MiB':null,'Letzter erfolgreicher Abgleich: '+syncTime(syncMeta?.lastSync),'Letzte lokale Revision: '+(syncMeta?.revision??'unbekannt'),'Training Hub 0.10.61'].filter(Boolean).join('\n');
+ return ['Zeit: '+syncTime(d.at),'Vorgang: '+d.operation,d.httpStatus!=null?'HTTP: '+d.httpStatus:null,d.kind?'Fehlertyp: '+d.kind:null,d.area?'Speicherbereich: '+d.area:null,d.errorCode?'Code: '+d.errorCode:null,d.requestId?'Request-ID: '+d.requestId:null,d.durationMs!=null?'Anfragedauer: '+(d.durationMs/1000).toFixed(2)+' s':null,d.requestBytes>0?'Anfragegröße: '+(d.requestBytes/1048576).toFixed(2)+' MiB':null,'Letzter erfolgreicher Abgleich: '+syncTime(syncMeta?.lastSync),'Letzte lokale Revision: '+(syncMeta?.revision??'unbekannt'),hubSpaceText(),'Training Hub 0.10.62'].filter(Boolean).join('\n');
+}
+function hubSpaceText(){
+ try{
+  let chars=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);chars+=(k?.length||0)+(localStorage.getItem(k)?.length||0)}
+  const m=n=>(n/1048576).toFixed(2)+' MiB';
+  return 'Lokaler Browserspeicher: ca. '+m(chars*2)+' (UTF-16-Schätzung). FIT und eigene Bilder jetzt in IndexedDB: '+m([...hubLargeSizes.values()].reduce((a,b)=>a+b,0))+'.';
+ }catch{return 'Lokale Speichergröße nicht ermittelbar.'}
 }
 function syncPaintDiagnostics(){
  if(syncDiagScope!==syncScope)syncResetDiagnostics();
@@ -2203,28 +2305,28 @@ function syncPaintDiagnostics(){
  const waiting=syncRetryUntil>Date.now()&&!!syncMeta?.enabled;
  $('syncRetryInfo').hidden=!waiting;
  $('syncRetryInfo').textContent=waiting?'Automatisch erneut ab '+syncTime(syncRetryUntil)+' · oder „Jetzt abgleichen“.':'';
- $('syncDiagnostic').textContent=syncDiagnosticText();
+ $('syncDiagnostic').textContent=syncDiagnosticText();$('syncLocalSpace').textContent=hubSpaceText();
  $('syncCopyDiagnostic').disabled=!syncLastFailure;
 }
 function syncStatus(text){$('syncStatus').textContent=text;$('syncBadge').textContent=text;syncPaintDiagnostics()}
 function syncFailure(e){
  if(syncDiagScope!==syncScope)syncResetDiagnostics();
  // Never store or copy an arbitrary exception message or a raw error response.
- syncLastFailure=e instanceof HubCloudError?{...e.diagnostic}:{at:new Date().toISOString(),operation:'Lokaler Abgleich',kind:'local'};
+ syncLastFailure=e instanceof HubCloudError?{...e.diagnostic}:{at:new Date().toISOString(),operation:'Lokaler Abgleich',kind:e instanceof HubStorageError&&e.quota||e.name==='QuotaExceededError'?'quota':'local',area:e instanceof HubStorageError?e.area:null};
  const d=syncLastFailure;
- const transient=d.httpStatus>=500||d.httpStatus===429||['timeout','network','invalid_response'].includes(d.kind);
+ const transient=d.httpStatus>=500||d.httpStatus===429||['timeout','network','invalid_response','quota'].includes(d.kind);
  if(transient){
   syncFailureCount=Math.min(syncFailureCount+1,8);
   const base=Math.min(300000,15000*2**(syncFailureCount-1));
   syncRetryUntil=Date.now()+base+Math.floor(Math.random()*Math.min(5000,base/4));
  }else{syncResetRetry()}
- syncStatus('Abgleich ausstehend · '+e.message+(transient?' Änderungen bleiben lokal.':''));
+ syncStatus('Abgleich ausstehend · '+(d.kind==='quota'?'Lokales Speicherlimit erreicht'+(d.area?' · '+d.area:'')+'. Bitte vollständige JSON-Sicherung erstellen.':e.message)+(transient?' Änderungen bleiben lokal.':''));
 }
 
-function syncDb(){return new Promise((resolve,reject)=>{const r=indexedDB.open('training-hub-device-sync-v1',1);r.onupgradeneeded=()=>{r.result.createObjectStore('meta');r.result.createObjectStore('recovery',{autoIncrement:true})};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(Error('Synchronisationsspeicher nicht verfügbar.'))})}
-async function syncStore(mode,key,value){const db=await syncDb();try{return await new Promise((resolve,reject)=>{const tx=db.transaction(mode==='backup'?'recovery':'meta',mode==='read'?'readonly':'readwrite'),store=tx.objectStore(mode==='backup'?'recovery':'meta');const req=mode==='read'?store.get(key):mode==='backup'?store.add({createdAt:new Date().toISOString(),scope:syncScope,...value}):store.put(value,key);let result;req.onsuccess=()=>result=req.result;tx.oncomplete=()=>resolve(result);tx.onabort=tx.onerror=()=>reject(Error('Synchronisationsstand konnte nicht gespeichert werden.'))})}finally{db.close()}}
+function syncDb(){return hubOpenDb()}
+async function syncStore(mode,key,value){const db=await syncDb();try{return await new Promise((resolve,reject)=>{const tx=db.transaction(mode==='backup'?'recovery':'meta',mode==='read'?'readonly':'readwrite'),store=tx.objectStore(mode==='backup'?'recovery':'meta');const req=mode==='read'?store.get(key):mode==='backup'?store.add({createdAt:new Date().toISOString(),scope:syncScope,...value}):store.put(value,key);let result;req.onsuccess=()=>result=req.result;tx.oncomplete=()=>resolve(result);tx.onabort=()=>reject(new HubStorageError(mode==='backup'?'IndexedDB · Wiederherstellungspunkte':'IndexedDB · Synchronisationsstand',tx.error));tx.onerror=()=>{}})}finally{db.close()}}
 function syncAuthSaved(){try{const raw=JSON.parse(localStorage.getItem(SYNC_AUTH_KEY)||'null');return raw?.project===cloudConfig?.url&&raw.auth?.userId&&raw.auth?.token?raw:null}catch{return null}}
-function syncRememberAuth(refresh){syncAuthVerified=true;if(refresh)syncRefreshToken=refresh;if(!cloudAuth)return;localStorage.setItem(SYNC_AUTH_KEY,JSON.stringify({project:cloudConfig.url,auth:cloudAuth,refresh:syncRefreshToken}));}
+function syncRememberAuth(refresh){syncAuthVerified=true;if(refresh)syncRefreshToken=refresh;if(!cloudAuth)return;try{localStorage.setItem(SYNC_AUTH_KEY,JSON.stringify({project:cloudConfig.url,auth:cloudAuth,refresh:syncRefreshToken}))}catch(e){throw new HubStorageError('localStorage · Anmeldung',e)}}
 const syncTransport=cloudRequest;
 async function syncEnsureAuth(){if(!cloudAuth)throw Error('Bitte anmelden.');if(cloudAuth.expiresAt>Date.now()+60000)return;if(!navigator.locks)throw Error('Bitte Safari aktualisieren oder erneut anmelden.');await navigator.locks.request('training-hub-auth-refresh',async()=>{const raw=syncAuthSaved();if(raw?.auth.userId===cloudAuth?.userId&&raw.auth.expiresAt>Date.now()+60000){cloudAuth=raw.auth;syncRefreshToken=raw.refresh;return}const old=cloudAuth;if(!syncRefreshToken)throw Error('Anmeldung abgelaufen. Bitte erneut anmelden.');const data=await syncTransport('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:syncRefreshToken}});if(!data.access_token||data.user?.id!==old.userId)throw Error('Anmeldung konnte nicht erneuert werden.');cloudAuth={token:data.access_token,userId:old.userId,expiresAt:Date.now()+Number(data.expires_in)*1000};syncRememberAuth(data.refresh_token);})}
 cloudRequest=async function(path,opts={}){if(opts.authenticated){await syncEnsureAuth();if(!syncAuthVerified){const user=await syncTransport('/auth/v1/user',{bearer:cloudAuth.token});if(user.id!==cloudAuth.userId){cloudAuth=null;throw Error('Kontoprüfung fehlgeschlagen. Bitte neu anmelden.')}syncAuthVerified=true}}return syncTransport(path,opts)};
@@ -2236,10 +2338,18 @@ async function syncCommit(records,revision){if(new Blob([JSON.stringify(records)
 const syncDataKeys=[KEY,SEASON_KEY,SEASON_PLAN_KEY,BREAK_KEY,SLEEP_KEY,RECOVERY_KEY,WEIGHT_KEY,YOGA_TEMPLATES_KEY,STRENGTH_KEY,YOGA_RESULTS_KEY,NUT_KEY,JOURNAL_KEY,FIT_STORE,PHOTO_KEY,FTP_KEY,HR_MAX_KEY,HR_THRESHOLD_KEY];
 function syncEncode(p){const result=new Map([[KEY,p.sessions],[SEASON_KEY,p.seasonEvents],[SEASON_PLAN_KEY,p.seasonPlans],[BREAK_KEY,p.breakPeriods],[SLEEP_KEY,p.sleepEntries],[RECOVERY_KEY,p.recoveryEntries],[WEIGHT_KEY,p.weightEntries],[YOGA_TEMPLATES_KEY,p.yogaTemplates],[STRENGTH_KEY,p.strengthHistory],[YOGA_RESULTS_KEY,p.yogaResults],[NUT_KEY,{settings:p.nutritionSettings,products:p.nutritionProducts,plans:p.nutritionPlans}],[JOURNAL_KEY,p.journalEntries],[FIT_STORE,p.fitResults],[PHOTO_KEY,p.customPhotos]]);const out={};for(const [k,v] of result)out[k]=JSON.stringify(v??{});out[FTP_KEY]=String(p.ftp??285);out[HR_MAX_KEY]=p.hrProfile?.max==null?null:String(p.hrProfile.max);out[HR_THRESHOLD_KEY]=p.hrProfile?.threshold==null?null:String(p.hrProfile.threshold);return out}
 async function syncWriteImages(images){const db=await eventImageDB();try{await new Promise((resolve,reject)=>{const tx=db.transaction(SEASON_IMAGE_STORE,'readwrite'),store=tx.objectStore(SEASON_IMAGE_STORE);store.clear();for(const [key,value] of Object.entries(images||{})){if(typeof value!=='string'||!/^data:image\/(png|jpeg|webp);base64,/.test(value))throw Error('Ungültiges Eventbild.');store.put(value,key)}tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(Error('Eventbilder konnten nicht übernommen werden.'))})}finally{db.close()}}
-function syncBlocked(){return syncOtherTab||!!document.querySelector('dialog[open]:not(#cloudDialog):not(#syncDialog)')||!!playerState||!!strengthState}
+function syncBlocked(){return hubLargeBusy>0||syncOtherTab||!!document.querySelector('dialog[open]:not(#cloudDialog):not(#syncDialog)')||!!playerState||!!strengthState}
 function syncLockUi(text){$('syncOverlay').hidden=false;$('syncOverlayText').textContent=text}
 function syncUpdateMemory(p){sessions=p.sessions;seasonEvents=p.seasonEvents;seasonPlans=p.seasonPlans;breakPeriods=p.breakPeriods;sleepEntries=p.sleepEntries;recoveryEntries=p.recoveryEntries;weightEntries=p.weightEntries;yogaTemplates=p.yogaTemplates;strengthHistory=p.strengthHistory;yogaResults=p.yogaResults;nutritionSettings=p.nutritionSettings;nutritionProducts=p.nutritionProducts;nutritionPlans=p.nutritionPlans;journalEntries=p.journalEntries;fitResults=p.fitResults;customPhotos=p.customPhotos;$('ftp').value=p.ftp??285;currentPhotoExercise=null;render();}
-async function syncApply(payload,records,revision,recovery=false){SC.inflate(records);syncLockUi('Daten werden übernommen …');let oldRaw=null,oldImages=null,committed=false;const next={...syncMeta,enabled:true,initialized:true,base:JSON.parse(JSON.stringify(records)),revision,lastSync:new Date().toISOString(),pendingApply:null};try{oldRaw=Object.fromEntries(syncDataKeys.map(k=>[k,localStorage.getItem(k)]));oldImages=await eventImageAll();if(!recovery){await syncStore('backup',null,{local:await cloudSnapshot(),cloud:payload});await syncStore('write',syncScope,{...syncMeta,pendingApply:{payload,records,revision}})}for(const [key,value] of Object.entries(syncEncode(payload))){if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value)}await syncWriteImages(payload.seasonImages);await syncStore('write',syncScope,next);syncMeta=next;committed=true;syncUpdateMemory(payload);$('syncOverlay').hidden=true;syncStatus('Synchron · Daten übernommen · Revision '+revision);}catch(e){if(committed){$('syncOverlayText').textContent='Daten wurden gespeichert. Bitte Seite neu laden, um die Ansicht zu aktualisieren.';throw e}let restored=true;try{if(oldRaw)for(const [k,v] of Object.entries(oldRaw)){if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}if(oldImages)await syncWriteImages(oldImages);await syncStore('write',syncScope,{...syncMeta,pendingApply:null})}catch{restored=false}if(restored)$('syncOverlay').hidden=true;else $('syncOverlayText').textContent='Übernahme unterbrochen. Bitte Seite neu laden, um den gespeicherten Übernahmeauftrag wiederherzustellen.';throw e}}
+function hubStoredValue(key){return HUB_LARGE_KEYS.includes(key)?hubLargeRead(key):localStorage.getItem(key)}
+async function hubApplyValues(values){
+ const large=Object.fromEntries(Object.entries(values).filter(([k,v])=>HUB_LARGE_KEYS.includes(k)&&hubStoredValue(k)!==v));
+ if(Object.keys(large).length)await hubLargeWriteMany(large);
+ const entries=Object.entries(values).filter(([k,v])=>!HUB_LARGE_KEYS.includes(k)&&localStorage.getItem(k)!==v);
+ entries.sort(([ka,a],[kb,b])=>((a?.length||0)-(localStorage.getItem(ka)?.length||0))-((b?.length||0)-(localStorage.getItem(kb)?.length||0)));
+ for(const [key,value] of entries){try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value)}catch(e){throw new HubStorageError('localStorage · '+key,e)}}
+}
+async function syncApply(payload,records,revision,recovery=false){SC.inflate(records);syncLockUi('Daten werden übernommen …');let oldRaw=null,oldImages=null,committed=false;const next={...syncMeta,enabled:true,initialized:true,base:JSON.parse(JSON.stringify(records)),revision,lastSync:new Date().toISOString(),pendingApply:null};try{oldRaw=Object.fromEntries(syncDataKeys.map(k=>[k,hubStoredValue(k)]));oldImages=await eventImageAll();if(!recovery){await syncStore('backup',null,{local:await cloudSnapshot(),cloud:payload});await syncStore('write',syncScope,{...syncMeta,pendingApply:{payload,records,revision}})}await hubApplyValues(syncEncode(payload));await syncWriteImages(payload.seasonImages);await syncStore('write',syncScope,next);syncMeta=next;committed=true;syncUpdateMemory(payload);$('syncOverlay').hidden=true;syncStatus('Synchron · Daten übernommen · Revision '+revision);}catch(e){if(committed){$('syncOverlayText').textContent='Daten wurden gespeichert. Bitte Seite neu laden, um die Ansicht zu aktualisieren.';throw e}let restored=true;try{if(oldRaw)await hubApplyValues(oldRaw);if(oldImages)await syncWriteImages(oldImages);await syncStore('write',syncScope,{...syncMeta,pendingApply:null})}catch{restored=false}if(restored)$('syncOverlay').hidden=true;else $('syncOverlayText').textContent='Übernahme unterbrochen. Bitte Seite neu laden, um den gespeicherten Übernahmeauftrag wiederherzustellen.';throw e}}
 
 function syncSetRecord(records,key,v){if(v===undefined)delete records[key];else records[key]=v}
 function syncPreview(value){return value===undefined?'Gelöscht':JSON.stringify(value,null,2)}
@@ -2278,7 +2388,9 @@ $('syncPause').onclick=async()=>{if(syncRunning){syncStatus('Bitte den laufenden
 $('syncCopySql').onclick=async()=>{try{await navigator.clipboard.writeText(SYNC_MIGRATION_SQL);syncStatus('SQL kopiert. Einmal im Supabase SQL Editor ausführen.')}catch{$('syncSql').focus();$('syncSql').select();syncStatus('SQL markieren und kopieren.')}};
 $('syncRecovery').onclick=async()=>{const db=await syncDb();try{const rows=await new Promise((resolve,reject)=>{const req=db.transaction('recovery','readonly').objectStore('recovery').getAll();req.onsuccess=()=>resolve(req.result);req.onerror=reject});const own=rows.filter(x=>x.scope===syncScope);if(!own.length){syncStatus('Noch keine lokalen Wiederherstellungspunkte.');return}downloadBlob(JSON.stringify(own,null,2),'training-hub-sync-wiederherstellung.json','application/json')}finally{db.close()}};
 window.addEventListener('online',syncRun);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncRun()});window.addEventListener('focus',syncRun);
-window.addEventListener('storage',e=>{if(syncDataKeys.includes(e.key)){syncOtherTab=true;syncLockUi('Ein anderer Safari-Tab hat Trainingsdaten geändert. Bitte diese Seite neu laden, bevor du weiterarbeitest.')}});
+function hubOtherTab(){syncOtherTab=true;syncLockUi('Ein anderer Safari-Tab hat Trainingsdaten geändert. Bitte diese Seite neu laden, bevor du weiterarbeitest.')}
+window.addEventListener('storage',e=>{if(syncDataKeys.includes(e.key))hubOtherTab()});
+try{hubLargeChannel=new BroadcastChannel('training-hub-large-v2');hubLargeChannel.onmessage=hubOtherTab}catch{}
 setInterval(syncRun,15000);setInterval(()=>{if(cloudAuth&&!syncMeta?.enabled&&!syncRunning&&!cloudBusy&&navigator.onLine)syncEnsureAuth().then(paintCloudAccess).catch(e=>syncStatus('Bitte Anmeldung prüfen · '+e.message))},30000);syncRestoreAuth();
 
 // Account/config changes must wait until an in-flight synchronisation has finished.
@@ -2948,4 +3060,5 @@ $('effBack').onclick=()=>{$('effDialog').close();$('perfOpen').click()};$('effCl
 $('effRange').onchange=paintEfficiency;$('effBike').onchange=paintEfficiency;$('effMetric').onchange=effPaintMetric;$('effBand').onchange=effPaintMetric;
 window.addEventListener('resize',()=>{clearTimeout(effResizeTimer);effResizeTimer=setTimeout(()=>{if($('effDialog').open&&effView)effPaintMetric()},150)});
 
+})().catch(e=>{console.error('Training Hub Start:',e);const overlay=document.getElementById('syncOverlay');overlay.hidden=false;document.getElementById('syncOverlayText').textContent='Training Hub konnte nicht sicher gestartet werden. Bitte neu laden und keine Browserdaten löschen.'});
 </script></body></html>
